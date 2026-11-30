@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="id" class="dark"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flashcard Kanji &amp; Buku Bunpou JLPT N5 - N3</title>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mudah Belajar Bahasa Jepang — Kanji, Buku Bunpou &amp; Soal JLPT N5 - N3</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -22,59 +23,98 @@
     body {
       font-family: 'Inter', 'Noto Sans JP', sans-serif;
     }
+    ruby {
+      ruby-align: center;
+    }
     ruby rt {
-      font-size: 0.58em;
+      font-size: 0.6em;
       color: #93c5fd;
       font-weight: 500;
+      letter-spacing: 0.02em;
     }
     .bunpou-highlight {
       color: #4ade80;
       font-weight: 700;
-      border-bottom: 1px dashed rgba(74, 222, 128, 0.55);
-      padding-bottom: 1px;
+      background: rgba(74, 222, 128, 0.12);
+      border-bottom: 1.5px solid rgba(74, 222, 128, 0.65);
+      border-radius: 4px;
+      padding: 0 3px;
     }
-    .card-flip-inner {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Efek 3D Flip untuk Flashcard Kanji */
+    .flip-perspective {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
-    .card-flip-inner.is-flipped {
+    .flip-card-inner.is-flipped {
       transform: rotateY(180deg);
     }
-    .card-face {
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    .card-face-back {
+    .flip-card-back {
       transform: rotateY(180deg);
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, Noto Sans JP, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mb-2{margin-bottom:0.5rem}.mt-3{margin-top:0.75rem}.mr-2{margin-right:0.5rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.min-h-screen{min-height:100vh}.min-h-\[270px\]{min-height:270px}.w-12{width:3rem}.w-48{width:12rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-sm{max-width:24rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-5{gap:1.25rem}.gap-4{gap:1rem}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-indigo-500\/40{border-color:rgb(99 102 241 / 0.4)}.border-zinc-700{--tw-border-opacity:1;border-color:rgb(63 63 70 / var(--tw-border-opacity, 1))}.border-zinc-800{--tw-border-opacity:1;border-color:rgb(39 39 42 / var(--tw-border-opacity, 1))}.border-zinc-800\/80{border-color:rgb(39 39 42 / 0.8)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-amber-900\/50{border-color:rgb(120 53 15 / 0.5)}.border-emerald-900\/50{border-color:rgb(6 78 59 / 0.5)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-rose-900\/50{border-color:rgb(136 19 55 / 0.5)}.border-sky-500\/40{border-color:rgb(14 165 233 / 0.4)}.bg-zinc-950{--tw-bg-opacity:1;background-color:rgb(9 9 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-emerald-600\/20{background-color:rgb(5 150 105 / 0.2)}.bg-indigo-500\/10{background-color:rgb(99 102 241 / 0.1)}.bg-indigo-500\/15{background-color:rgb(99 102 241 / 0.15)}.bg-zinc-800{--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}.bg-zinc-900{--tw-bg-opacity:1;background-color:rgb(24 24 27 / var(--tw-bg-opacity, 1))}.bg-zinc-900\/80{background-color:rgb(24 24 27 / 0.8)}.bg-zinc-900\/90{background-color:rgb(24 24 27 / 0.9)}.bg-zinc-900\/95{background-color:rgb(24 24 27 / 0.95)}.bg-zinc-950\/80{background-color:rgb(9 9 11 / 0.8)}.bg-zinc-950\/90{background-color:rgb(9 9 11 / 0.9)}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-amber-950\/20{background-color:rgb(69 26 3 / 0.2)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/20{background-color:rgb(2 44 34 / 0.2)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-indigo-950\/25{background-color:rgb(30 27 75 / 0.25)}.bg-rose-500\/15{background-color:rgb(244 63 94 / 0.15)}.bg-rose-950\/20{background-color:rgb(76 5 25 / 0.2)}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-zinc-800\/90{background-color:rgb(39 39 42 / 0.9)}.bg-zinc-900\/60{background-color:rgb(24 24 27 / 0.6)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-zinc-900{--tw-gradient-from:#18181b var(--tw-gradient-from-position);--tw-gradient-to:rgb(24 24 27 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-zinc-900{--tw-gradient-to:rgb(24 24 27 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #18181b var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-indigo-950\/40{--tw-gradient-to:rgb(30 27 75 / 0.4) var(--tw-gradient-to-position)}.p-3\.5{padding:0.875rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-jp{font-family:Noto Sans JP, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-5xl{font-size:3rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-black{font-weight:900}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-wide{letter-spacing:0.025em}.text-zinc-100{--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231 / var(--tw-text-opacity, 1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.text-amber-300\/80{color:rgb(252 211 77 / 0.8)}.text-emerald-300\/80{color:rgb(110 231 183 / 0.8)}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-300\/80{color:rgb(253 164 175 / 0.8)}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-zinc-500::placeholder{--tw-placeholder-opacity:1;color:rgb(113 113 122 / var(--tw-placeholder-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-indigo-500\/30 *::selection{background-color:rgb(99 102 241 / 0.3)}.selection\:text-indigo-200 *::selection{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.selection\:bg-indigo-500\/30::selection{background-color:rgb(99 102 241 / 0.3)}.selection\:text-indigo-200::selection{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.hover\:border-amber-500\/60:hover{border-color:rgb(245 158 11 / 0.6)}.hover\:border-emerald-500\/60:hover{border-color:rgb(16 185 129 / 0.6)}.hover\:border-indigo-500\/60:hover{border-color:rgb(99 102 241 / 0.6)}.hover\:border-indigo-500\/40:hover{border-color:rgb(99 102 241 / 0.4)}.hover\:border-amber-500:hover{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-600\/30:hover{background-color:rgb(5 150 105 / 0.3)}.hover\:bg-indigo-500\/25:hover{background-color:rgb(99 102 241 / 0.25)}.hover\:bg-zinc-800:hover{--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-900:hover{--tw-bg-opacity:1;background-color:rgb(24 24 27 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500\/25:hover{background-color:rgb(245 158 11 / 0.25)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500\/25:hover{background-color:rgb(16 185 129 / 0.25)}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-500\/25:hover{background-color:rgb(244 63 94 / 0.25)}.hover\:bg-sky-500\/25:hover{background-color:rgb(14 165 233 / 0.25)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-64{width:16rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:p-8{padding:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-7xl{font-size:4.5rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style></head>
+</head>
 <body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
   <div id="app" class="min-h-screen flex flex-col">
     <!-- Top Bar -->
-    <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
+    <header class="sticky top-0 z-30 border-b border-zinc-800/90 bg-zinc-950/95 backdrop-blur-md">
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <button id="btnHomeMenu" type="button" onclick="openHomeMenu()" class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 active:scale-[0.99] transition" title="Kembali ke Menu Utama">
+          <button
+            id="btnHomeMenu"
+            type="button"
+            onclick="openHomeMenu()"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 active:scale-[0.99] transition"
+            title="Kembali ke Menu Utama"
+          >
             <span>☰</span>
             <span class="hidden sm:inline">Menu</span>
           </button>
           <div class="min-w-0">
-            <h1 id="topTitle" class="truncate text-sm sm:text-base font-bold text-white">3. Latihan Soal JLPT N5 – N3</h1>
+            <h1 id="topTitle" class="truncate text-sm sm:text-base font-bold text-white">
+              Mudah Belajar Bahasa Jepang
+            </h1>
             <p id="topSubtitle" class="truncate text-[11px] text-zinc-400">
-              Kanji • Buku Bunpou • Latihan Soal JLPT
+              Kanji N5–N3 • Buku Bunpou • Latihan Soal JLPT
             </p>
           </div>
         </div>
 
         <div class="flex items-center gap-2">
-          <select id="globalLevelSelect" onchange="onGlobalLevelChange(this.value)" class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-indigo-500 focus:outline-none">
+          <select
+            id="globalLevelSelect"
+            onchange="onGlobalLevelChange(this.value)"
+            class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-indigo-500 focus:outline-none"
+          >
             <option value="ALL">Semua Level</option>
             <option value="N5">JLPT N5</option>
             <option value="N4">JLPT N4</option>
             <option value="N3">JLPT N3</option>
           </select>
-          <button id="btnDownloadOffline" type="button" onclick="downloadOfflineHtml()" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/30 transition" title="Unduh salinan HTML dengan data tersimpan">
+          <button
+            id="btnDownloadOffline"
+            type="button"
+            onclick="downloadOfflineHtml()"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/30 transition"
+            title="Unduh file HTML lengkap"
+          >
             <span>⬇</span>
             <span class="hidden md:inline">Simpan .HTML</span>
           </button>
@@ -92,25 +132,29 @@
 
     <!-- Main Container -->
     <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-      <!-- VIEW 0: HOME / MENU LOGIN -->
-      <section id="viewHome" class="space-y-6 hidden">
+      <!-- VIEW 0: MENU UTAMA -->
+      <section id="viewHome" class="space-y-6">
         <div class="rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-indigo-950/40 p-6 sm:p-8 shadow-xl">
           <div class="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 mb-3">
             <span>日本語能力試験</span>
             <span>•</span>
-            <span>N5 – N3</span>
+            <span>JLPT N5 – N3</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Pilih Mode Belajar Bahasa Jepang
+            Pilih Materi Belajar Bahasa Jepang
           </h2>
           <p class="mt-2 max-w-2xl text-sm text-zinc-300 leading-relaxed">
-            Belajar huruf &amp; kosakata lewat kartu interaktif, baca pola tata bahasa per halaman lengkap dengan rumus sambungan kelas kata, furigana, dan maksud kalimat, atau uji kemampuan dengan soal latihan JLPT.
+            Pilih salah satu menu di bawah ini untuk menghafal kosakata Kanji lengkap per bab (N5 Bab 1–11, N4 Bab 1–20, N3 Bab 1–34), membaca Buku Bunpou dengan penjelasan mudah + furigana, atau mengerjakan Soal JLPT tanpa furigana.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <!-- Pilihan 1: Kanji -->
-          <button type="button" onclick="switchView('kanji')" class="group text-left rounded-3xl border border-zinc-800 bg-zinc-900/90 p-6 hover:border-indigo-500/60 hover:bg-zinc-900 transition shadow-lg flex flex-col justify-between">
+          <button
+            type="button"
+            onclick="switchView('kanji')"
+            class="group text-left rounded-3xl border border-zinc-800 bg-zinc-900/90 p-6 hover:border-indigo-500/60 hover:bg-zinc-900 transition shadow-lg flex flex-col justify-between"
+          >
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-2xl font-bold text-indigo-300">
@@ -124,7 +168,7 @@
                 Flashcard &amp; Kuis Kanji
               </h3>
               <p class="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Latihan kosakata Kanji N5–N3, pengucapan audio, status hafalan, dan mode soal cepat.
+                Kosakata Kanji lengkap N5 (Bab 1–11), N4 (Bab 1–20), dan N3 (Bab 1–34) dengan audio Jepang &amp; penanda hafalan.
               </p>
               <div class="mt-4 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-3.5">
                 <div class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Contoh Kartu</div>
@@ -142,7 +186,11 @@
           </button>
 
           <!-- Pilihan 2: Buku Bunpou -->
-          <button type="button" onclick="switchView('bunpou')" class="group text-left rounded-3xl border border-zinc-800 bg-zinc-900/90 p-6 hover:border-emerald-500/60 hover:bg-zinc-900 transition shadow-lg flex flex-col justify-between">
+          <button
+            type="button"
+            onclick="switchView('bunpou')"
+            class="group text-left rounded-3xl border border-zinc-800 bg-zinc-900/90 p-6 hover:border-emerald-500/60 hover:bg-zinc-900 transition shadow-lg flex flex-col justify-between"
+          >
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-2xl font-bold text-emerald-300">
@@ -153,16 +201,16 @@
                 </span>
               </div>
               <h3 class="text-lg font-bold text-white group-hover:text-emerald-300 transition">
-                Buku Bunpou per Halaman
+                Buku Bunpou per Bab &amp; Slide
               </h3>
               <p class="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Satu pola per slide yang bisa digeser, lengkap dengan rumus sambungan kelas kata, penjelasan ID &amp; EN, furigana, dan maksudnya.
+                Penjelasan langkah demi langkah (ID &amp; EN), rumus sambungan kelas kata, furigana rapi, dan maksud tiap contoh.
               </p>
               <div class="mt-4 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-3.5">
-                <div class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Contoh Halaman</div>
-                <div class="text-sm font-bold text-emerald-300">～ている / ～うちに / ～おかげで</div>
-                <div class="mt-1 text-xs text-zinc-300 line-clamp-2">
-                  Penjelasan lengkap + rumus sambungan + 例文 ber-furigana &amp; maksud.
+                <div class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Contoh Pola</div>
+                <div class="text-sm font-bold text-emerald-300">～は～です / ～ている / ～うちに</div>
+                <div class="mt-1 text-xs text-zinc-300">
+                  Tersusun per Bab N5, N4, dan N3 dengan contoh sederhana.
                 </div>
               </div>
             </div>
@@ -173,7 +221,11 @@
           </button>
 
           <!-- Pilihan 3: Soal JLPT -->
-          <button type="button" onclick="switchView('soal')" class="group text-left rounded-3xl border border-zinc-800 bg-zinc-900/90 p-6 hover:border-amber-500/60 hover:bg-zinc-900 transition shadow-lg flex flex-col justify-between">
+          <button
+            type="button"
+            onclick="switchView('soal')"
+            class="group text-left rounded-3xl border border-zinc-800 bg-zinc-900/90 p-6 hover:border-amber-500/60 hover:bg-zinc-900 transition shadow-lg flex flex-col justify-between"
+          >
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/30 text-2xl font-bold text-amber-300">
@@ -187,13 +239,13 @@
                 Latihan Soal JLPT N5 – N3
               </h3>
               <p class="mt-1.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Simulasi soal kosakata, tata bahasa, dan susun kalimat (★) dengan furigana serta pembahasan dwibahasa.
+                Soal pilihan ganda Kosakata (語彙), Tata Bahasa (文法), dan Susun Kalimat (並べ替え ★) tanpa furigana seperti ujian asli.
               </p>
               <div class="mt-4 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-3.5">
-                <div class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Contoh Bagian Ujian</div>
+                <div class="text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Bagian Ujian</div>
                 <div class="text-sm font-bold text-amber-300">文字・語彙 / 文法 / 並べ替え ★</div>
                 <div class="mt-1 text-xs text-zinc-300">
-                  Skor langsung + penjelasan alasan jawaban benar.
+                  Tanpa furigana • Dilengkapi audio soal &amp; pembahasan.
                 </div>
               </div>
             </div>
@@ -209,18 +261,45 @@
       <section id="viewKanji" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3.5">
           <div class="flex flex-wrap items-center gap-2">
-            <select id="kanjiBabSelect" onchange="onKanjiFilterChange()" class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-indigo-500 focus:outline-none">
+            <select
+              id="kanjiBabSelect"
+              onchange="onKanjiFilterChange()"
+              class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-indigo-500 focus:outline-none"
+            >
               <option value="ALL">Semua Bab</option>
             </select>
-            <input id="kanjiSearchInput" type="text" oninput="onKanjiFilterChange()" placeholder="Cari kanji, kana, atau arti..." class="w-48 sm:w-64 rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none">
+            <input
+              id="kanjiSearchInput"
+              type="text"
+              oninput="onKanjiFilterChange()"
+              placeholder="Cari kanji, kana, atau arti..."
+              class="w-44 sm:w-64 rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+            />
           </div>
 
           <div class="flex items-center gap-2">
-            <button type="button" onclick="toggleKanjiMode()" id="btnToggleKanjiMode" class="rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-2 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/25 transition">
+            <button
+              type="button"
+              onclick="shuffleKanjiDeck()"
+              class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition"
+              title="Acak urutan kartu"
+            >
+              🔀 Acak
+            </button>
+            <button
+              type="button"
+              onclick="toggleKanjiMode()"
+              id="btnToggleKanjiMode"
+              class="rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-2 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/25 transition"
+            >
               Mode: Flashcard
             </button>
-            <button type="button" onclick="openAddKanjiModal()" class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-500 transition">
-              + Tambah Kanji
+            <button
+              type="button"
+              onclick="openAddKanjiModal()"
+              class="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-500 transition"
+            >
+              + Tambah
             </button>
           </div>
         </div>
@@ -252,21 +331,39 @@
             <span id="kanjiBadgeStatus" class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-300">Baru</span>
           </div>
 
-          <div onclick="flipKanjiCard()" class="cursor-pointer select-none rounded-3xl border border-zinc-800 bg-zinc-900 p-6 sm:p-10 min-h-[270px] flex flex-col items-center justify-center text-center shadow-xl hover:border-indigo-500/40 transition">
-            <div id="kanjiFront" class="space-y-3">
-              <div class="inline-flex items-center gap-2 rounded-full bg-zinc-800/90 px-3 py-1 text-xs font-semibold text-indigo-300">
-                <span id="cardLevelBab">N5 • Bab 1</span>
+          <div
+            onclick="flipKanjiCard()"
+            class="flip-perspective cursor-pointer select-none"
+          >
+            <div id="kanjiFlipInner" class="flip-card-inner">
+              <!-- Sisi Depan Kartu -->
+              <div
+                id="kanjiFront"
+                class="flip-card-face rounded-3xl border border-zinc-800 bg-zinc-900 p-6 sm:p-10 text-center shadow-xl hover:border-indigo-500/40 transition space-y-3"
+              >
+                <div class="inline-flex items-center gap-2 rounded-full bg-zinc-800/90 px-3 py-1 text-xs font-semibold text-indigo-300">
+                  <span id="cardLevelBab">N5 • Bab 1</span>
+                </div>
+                <div id="cardKanjiMain" class="font-jp text-5xl sm:text-7xl font-black text-white tracking-wide">登山</div>
+                <div id="cardWordSub" class="text-xs sm:text-sm font-medium text-zinc-400">Kanji Utama: 登</div>
+                <p class="text-xs text-zinc-500 pt-2">Ketuk kartu untuk memutar balik &amp; melihat arti</p>
               </div>
-              <div id="cardKanjiMain" class="text-5xl sm:text-7xl font-black text-white tracking-wide">登山</div>
-              <div id="cardWordSub" class="text-base sm:text-lg font-semibold text-zinc-300">登山</div>
-              <p class="text-xs text-zinc-500 pt-2">Ketuk kartu untuk melihat bacaan, arti &amp; contoh</p>
-            </div>
 
-            <div id="kanjiBack" class="hidden space-y-3 w-full max-w-xl">
-              <div id="cardReading" class="text-2xl sm:text-3xl font-bold text-indigo-300">とざん</div>
-              <div id="cardMeaningId" class="text-lg sm:text-xl font-bold text-white">Mendaki gunung</div>
-              <div id="cardMeaningEn" class="text-xs sm:text-sm text-zinc-400">Mountain climbing</div>
-              <div id="cardExampleBox" class="mt-3 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-3 text-xs text-zinc-300"></div>
+              <!-- Sisi Belakang Kartu -->
+              <div
+                id="kanjiBack"
+                class="flip-card-face flip-card-back rounded-3xl border border-indigo-500/40 bg-zinc-900 p-6 sm:p-10 text-center shadow-xl space-y-3"
+              >
+                <div class="w-full max-w-xl space-y-3">
+                  <div class="inline-flex items-center gap-2 rounded-full bg-zinc-800/90 px-3 py-1 text-xs font-semibold text-indigo-300">
+                    <span id="cardLevelBabBack">N5 • Bab 1</span>
+                  </div>
+                  <div id="cardReading" class="font-jp text-2xl sm:text-3xl font-bold text-indigo-300">とざん</div>
+                  <div id="cardMeaningId" class="text-lg sm:text-xl font-bold text-white">Mendaki gunung</div>
+                  <div id="cardMeaningEn" class="text-xs sm:text-sm text-zinc-400">Mountain climbing</div>
+                  <div id="cardExampleBox" class="mt-3 rounded-2xl border border-zinc-800 bg-zinc-950/80 p-3 text-xs text-zinc-300"></div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -293,8 +390,8 @@
             <span id="kanjiQuizScore" class="text-xs font-semibold text-zinc-300">Skor: 0</span>
           </div>
           <div id="kanjiQuizPrompt" class="text-center py-4">
-            <div id="kanjiQuizTarget" class="text-5xl font-black text-white">登山</div>
-            <p class="mt-2 text-xs text-zinc-400">Pilih bacaan atau arti yang tepat</p>
+            <div id="kanjiQuizTarget" class="font-jp text-5xl font-black text-white">登山</div>
+            <p class="mt-2 text-xs text-zinc-400">Pilih cara baca dan arti yang tepat</p>
           </div>
           <div id="kanjiQuizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           <div id="kanjiQuizFeedback" class="hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-3.5 text-xs text-zinc-200"></div>
@@ -308,7 +405,11 @@
       <section id="viewBunpou" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3.5">
           <div class="flex flex-wrap items-center gap-2">
-            <select id="bunpouBabSelect" onchange="onBunpouFilterChange()" class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-emerald-500 focus:outline-none">
+            <select
+              id="bunpouBabSelect"
+              onchange="onBunpouFilterChange()"
+              class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-emerald-500 focus:outline-none"
+            >
               <option value="ALL">Semua Bab Bunpou</option>
             </select>
             <span id="bunpouPageIndicator" class="rounded-xl bg-zinc-800 px-3 py-2 text-xs font-bold text-emerald-300">
@@ -323,20 +424,27 @@
         </div>
 
         <!-- Slide Container (Supports Swipe) -->
-        <div id="bunpouSlideCard" class="rounded-3xl border border-zinc-800 bg-zinc-900/95 p-5 sm:p-8 shadow-xl space-y-6">
+        <div
+          id="bunpouSlideCard"
+          class="rounded-3xl border border-zinc-800 bg-zinc-900/95 p-5 sm:p-8 shadow-xl space-y-6"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
             <div>
               <span id="bpLevelBabBadge" class="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300">
                 N5 • Bab 1
               </span>
-              <h2 id="bpTitle" class="mt-2 text-2xl sm:text-3xl font-extrabold text-white">
+              <h2 id="bpTitle" class="mt-2 font-jp text-2xl sm:text-3xl font-extrabold text-white">
                 ～は～です
               </h2>
               <p id="bpSubtitle" class="mt-1 text-xs sm:text-sm font-medium text-zinc-400">
                 Makna pola tata bahasa
               </p>
             </div>
-            <button type="button" onclick="speakBunpouPattern()" class="rounded-xl border border-sky-500/40 bg-sky-500/15 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 transition">
+            <button
+              type="button"
+              onclick="speakBunpouPattern()"
+              class="rounded-xl border border-sky-500/40 bg-sky-500/15 px-3.5 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 transition"
+            >
               🔊 Dengar Pola
             </button>
           </div>
@@ -353,14 +461,14 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4 sm:p-5">
               <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
-                Penjelasan Lengkap (Bahasa Indonesia)
+                Penjelasan Langkah demi Langkah (Bahasa Indonesia)
               </div>
               <div id="bpDescId" class="whitespace-pre-line text-xs sm:text-sm text-zinc-200 leading-relaxed"></div>
             </div>
 
             <div class="rounded-2xl border border-zinc-800 bg-zinc-950/80 p-4 sm:p-5">
               <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
-                Detailed Explanation (English)
+                Step-by-Step Explanation (English)
               </div>
               <div id="bpDescEn" class="whitespace-pre-line text-xs sm:text-sm text-zinc-300 leading-relaxed"></div>
             </div>
@@ -391,31 +499,41 @@
       </section>
 
       <!-- VIEW 3: SOAL LATIHAN JLPT N5 - N3 -->
-      <section id="viewSoal" class="space-y-5">
+      <section id="viewSoal" class="hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-3.5">
           <div class="flex flex-wrap items-center gap-2">
-            <select id="soalSectionSelect" onchange="renderJlptQuestion()" class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-amber-500 focus:outline-none">
+            <select
+              id="soalSectionSelect"
+              onchange="renderJlptQuestion()"
+              class="rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-100 focus:border-amber-500 focus:outline-none"
+            >
               <option value="ALL">Semua Bagian (語彙・文法・並べ替え)</option>
               <option value="語彙">文字・語彙 (Kosakata &amp; Kanji)</option>
               <option value="文法">文法 (Tata Bahasa)</option>
               <option value="並べ替え">並べ替え ★ (Susun Kalimat)</option>
             </select>
-            <span id="soalCounterBadge" class="rounded-xl bg-zinc-800 px-3 py-2 text-xs font-bold text-amber-300">Soal 1 / 12</span>
+            <span id="soalCounterBadge" class="rounded-xl bg-zinc-800 px-3 py-2 text-xs font-bold text-amber-300">
+              Soal 1 / 1
+            </span>
           </div>
-          <div id="soalScoreBadge" class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-300">Benar: 0 / 0</div>
+          <div id="soalScoreBadge" class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-300">
+            Benar: 0 / 0
+          </div>
         </div>
 
         <div class="rounded-3xl border border-zinc-800 bg-zinc-900 p-6 sm:p-8 shadow-xl space-y-5">
           <div class="flex items-center justify-between gap-2">
-            <span id="soalTag" class="rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-semibold text-amber-300">N5 • 文法</span>
-            <button type="button" onclick="speakCurrentJlptQuestion()" class="rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 transition">
-              🔊 Dengar Soal
-            </button>
+            <span id="soalTag" class="rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-semibold text-amber-300">
+              N5 • 文法
+            </span>
+            <span class="text-[11px] font-semibold text-zinc-400">
+              Ujian Simulasi JLPT (Tanpa Audio &amp; Furigana)
+            </span>
           </div>
 
-          <div id="soalPromptText" class="font-jp text-lg sm:text-xl font-bold text-white leading-relaxed"><ruby>毎日<rt>まいにち</rt></ruby>＿＿＿で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>します。</div>
+          <div id="soalPromptText" class="font-jp text-lg sm:text-xl font-bold text-white leading-relaxed"></div>
 
-          <div id="soalOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"><button type="button" class="rounded-2xl border border-zinc-700 bg-zinc-950 p-3.5 text-left font-jp text-sm font-semibold text-zinc-100 hover:border-amber-500 transition"><span class="text-zinc-400 mr-2">1.</span>テレビ</button><button type="button" class="rounded-2xl border border-zinc-700 bg-zinc-950 p-3.5 text-left font-jp text-sm font-semibold text-zinc-100 hover:border-amber-500 transition"><span class="text-zinc-400 mr-2">2.</span>テレビに</button><button type="button" class="rounded-2xl border border-zinc-700 bg-zinc-950 p-3.5 text-left font-jp text-sm font-semibold text-zinc-100 hover:border-amber-500 transition"><span class="text-zinc-400 mr-2">3.</span>テレビを</button><button type="button" class="rounded-2xl border border-zinc-700 bg-zinc-950 p-3.5 text-left font-jp text-sm font-semibold text-zinc-100 hover:border-amber-500 transition"><span class="text-zinc-400 mr-2">4.</span>テレビへ</button></div>
+          <div id="soalOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
           <div id="soalExplanationBox" class="hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-4 space-y-1.5 text-xs sm:text-sm"></div>
 
@@ -451,26 +569,26 @@
           </div>
           <div>
             <label class="block text-zinc-400 mb-1">Bab</label>
-            <input id="newKanjiBab" type="text" required="" value="Bab Tambahan" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white">
+            <input id="newKanjiBab" type="text" required value="Bab Tambahan" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-zinc-400 mb-1">Kanji / Kosakata</label>
-            <input id="newKanjiText" type="text" required="" placeholder="例: 勉強" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white">
+            <input id="newKanjiText" type="text" required placeholder="Contoh: 勉強" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white" />
           </div>
           <div>
             <label class="block text-zinc-400 mb-1">Cara Baca (Kana)</label>
-            <input id="newKanjiReading" type="text" required="" placeholder="例: べんきょう" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white">
+            <input id="newKanjiReading" type="text" required placeholder="Contoh: べんきょう" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white" />
           </div>
         </div>
         <div>
           <label class="block text-zinc-400 mb-1">Arti (Bahasa Indonesia)</label>
-          <input id="newKanjiMeaning" type="text" required="" placeholder="例: Belajar" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white">
+          <input id="newKanjiMeaning" type="text" required placeholder="Contoh: Belajar" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white" />
         </div>
         <div>
           <label class="block text-zinc-400 mb-1">Meaning (English — opsional)</label>
-          <input id="newKanjiEnglish" type="text" placeholder="Example: To study" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white">
+          <input id="newKanjiEnglish" type="text" placeholder="Example: To study" class="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-white" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAddKanjiModal()" class="rounded-xl border border-zinc-700 px-4 py-2 font-semibold text-zinc-300">Batal</button>
@@ -481,9 +599,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'jlpt_n5_n3_hub_state_v1';
+    const STORAGE_KEY = 'jlpt_n5_n3_hub_state_v3';
 
-    // Kanji vocabulary data N5-N3
+    // Seluruh kosakata Kanji dari PDF N5 (Bab 1-11), N4 (Bab 1-20), dan N3 (Bab 1-34)
+    // Format: [level, bab, kanjiInti, kata, bacaan, artiId, artiEn]
     const rawKanjiRows = [
       // ================= JLPT N5 BAB 1 - 11 =================
       ['N5','Bab 1','山','山','やま','Gunung','Mountain'],
@@ -2564,903 +2683,1188 @@
     ];
 
     const defaultKanjiData = rawKanjiRows.map((r, idx) => ({
-      id: 'kanji-source-' + (idx + 1),
+      id: 'k-' + r[0].toLowerCase() + '-' + (idx + 1),
       level: r[0],
-      bab: r[1],
+      bab: `${r[0]} • ${r[1]}`,
       kanji: r[3],
       rootKanji: r[2],
       word: r[3],
       reading: r[4],
       meaning: r[5],
-      english: r[6],
+      english: r[6] || '',
       example: ''
     }));
 
-    // Data Buku Bunpou N5 - N3 (1 pola per halaman, rumus sambungan, penjelasan ID & EN, furigana + bunpou + maksudnya)
+    // Data Buku Bunpou N5 - N3 (Tepat 1 Pola Bunpou per 1 Halaman / Slide)
     const defaultBunpouData = [
+      // === N5 ===
       {
         id: 'bp-n5-1',
         level: 'N5',
-        bab: 'N5 • Bab 1 (Perkenalan & Kepemilikan)',
-        pattern: '～は～です / ～じゃありません',
-        meaningShort: 'Identitas & penyangkalan sopan (Adalah / Bukan)',
+        bab: 'N5 • Bab 1 (Perkenalan & Kata Benda)',
+        pattern: '～は～です',
+        meaningShort: 'Memperkenalkan diri & menyatakan identitas ("... adalah ...")',
         formula:
-          '• Kata Benda 1 (N1) + は + Kata Benda 2 (N2) + です\n' +
-          '• Kata Benda 1 (N1) + は + Kata Benda 2 (N2) + じゃありません\n' +
-          '• N1 + の + N2  [Kata Benda ketemu Kata Benda dihubungkan partikel の]',
+          '• Kata Benda 1 (Topik) + は + Kata Benda 2 + です\n' +
+          '• Kalimat Tanya: Kata Benda 1 + は + Kata Benda 2 + ですか',
         descId:
-          'Partikel は (ditulis ha, dibaca wa) menandai topik kalimat.\n' +
-          '• Kata Benda + です menyatakan pernyataan sopan.\n' +
-          '• Kata Benda + じゃありません menyatakan bentuk negatif sopan ("bukan...").\n' +
-          '• Bila dua Kata Benda bertemu langsung, hubungkan dengan の (N1 の N2 = N2 milik/kategori N1).',
+          'Gunakan pola ini saat ingin memperkenalkan nama, status, atau pekerjaan:\n' +
+          '1. Partikel は ditulis dengan huruf "ha", tetapi WAJIB dibaca "wa" sebagai penanda topik kalimat.\n' +
+          '2. Kata です di akhir kalimat berfungsi membuat kalimat menjadi sopan.',
         descEn:
-          'The particle は (pronounced "wa") marks the sentence topic.\n' +
-          '• Noun + です makes a polite affirmative statement.\n' +
-          '• Noun + じゃありません makes a polite negative statement.\n' +
-          '• When two Nouns meet, link them with の (N1 の N2).',
+          'Use this pattern to introduce names, status, or occupations:\n' +
+          '1. The particle は is written "ha" but ALWAYS pronounced "wa" to mark the topic.\n' +
+          '2. です at the end makes the sentence polite.',
         examples: [
           {
-            jp: '私[わたし][[は]]学生[がくせい][[です]]。',
-            bunpou: 'は ... です',
-            id: 'Saya adalah mahasiswa.',
-            maksud: 'Topik 私 diikuti は, ditutup Kata Benda 学生 + です.'
+            jp: '私[わたし][[は]]小学生[しょうがくせい][[です]]。',
+            bunpou: '～は～です',
+            id: 'Saya adalah murid SD.',
+            maksud: 'Topik 私 (saya) diikuti は, lalu Kata Benda 小学生 ditutup dengan です.'
           },
           {
-            jp: 'これ[[は]]私[わたし][[の]]本[ほん][[じゃありません]]。',
-            bunpou: 'は / の / じゃありません',
-            id: 'Ini bukan buku saya.',
-            maksud: 'Kata Benda 私 bertemu 本 memakai の, lalu ditutup じゃありません.'
-          }
-        ]
-      },
-      {
-        id: 'bp-n5-1b',
-        level: 'N5',
-        bab: 'N5 • Bab 1 (Perkenalan & Kepemilikan)',
-        pattern: 'N1 の N2',
-        meaningShort: 'Kata Benda ketemu Kata Benda (kepemilikan, asal, atau jenis benda)',
-        formula:
-          '• Kata Benda 1 (N1) + の + Kata Benda 2 (N2)\n' +
-          '  (Catatan: N1 menjelaskan N2, bukan sebaliknya)',
-        descId:
-          'Dalam bahasa Jepang, dua Kata Benda tidak boleh ditempel langsung tanpa penghubung. Partikel の menghubungkan Kata Benda 1 ke Kata Benda 2.\n' +
-          '• Kepemilikan: 私のペン (pulpen milik saya).\n' +
-          '• Asal/perusahaan/negara: 日本の車 (mobil buatan Jepang / mobil Jepang).\n' +
-          '• Jenis/isi: 日本語の教科書 (buku pelajaran bahasa Jepang).',
-        descEn:
-          'In Japanese, two Nouns cannot simply sit side by side without a connector. の links Noun 1 to Noun 2.\n' +
-          '• Possession: 私のペン (my pen).\n' +
-          '• Origin/maker: 日本の車 (Japanese car).\n' +
-          '• Topic/type: 日本語の教科書 (Japanese textbook).',
-        examples: [
-          {
-            jp: 'これ[[は]]私[わたし][[の]]鉛筆[えんぴつ]です。',
-            bunpou: 'の',
-            id: 'Ini adalah pensil milik saya.',
-            maksud: '私 (saya) + の + 鉛筆 (pensil) menunjukkan pemilik pensil tersebut.'
-          },
-          {
-            jp: '日本語[にほんご][[の]]本[ほん]はどこですか。',
-            bunpou: 'の',
-            id: 'Buku bahasa Jepang ada di mana?',
-            maksud: '日本語 menerangkan jenis/isi dari Kata Benda 本.'
-          },
-          {
-            jp: '犬[いぬ][[の]]名前[なまえ]はポチです。',
-            bunpou: 'の',
-            id: 'Nama anjing itu adalah Pochi.',
-            maksud: '犬 + の + 名前 berarti nama yang dimiliki oleh anjing.'
+            jp: '田中[たなか]さん[[は]]会社員[かいしゃいん][[です]]。',
+            bunpou: '～は～です',
+            id: 'Saudara Tanaka adalah pegawai perusahaan.',
+            maksud: 'Menjelaskan status pekerjaan Saudara Tanaka secara sopan.'
           }
         ]
       },
       {
         id: 'bp-n5-2',
         level: 'N5',
-        bab: 'N5 • Bab 2 (Kata Tunjuk Benda)',
-        pattern: 'これ・それ・あれ / この・その・あの',
-        meaningShort: 'Kata tunjuk berdiri sendiri vs kata tunjuk yang menempel Kata Benda',
+        bab: 'N5 • Bab 1 (Perkenalan & Kata Benda)',
+        pattern: '～は～じゃありません',
+        meaningShort: 'Menyatakan penyangkalan sopan ("... bukan ...")',
         formula:
-          '• Berdiri sendiri (tanpa Kata Benda): これ (dekat pembicara) / それ (dekat lawan bicara) / あれ (jauh dari keduanya)\n' +
-          '• Menempel langsung pada Kata Benda: この + N / その + N / あの + N',
+          '• Kata Benda 1 + は + Kata Benda 2 + じゃありません  (Percakapan sopan)\n' +
+          '• Kata Benda 1 + は + Kata Benda 2 + ではありません  (Tulisan / sangat resmi)',
         descId:
-          'Kelompok kata tunjuk benda dibagi dua cara pakai:\n' +
-          '1. これ・それ・あれ berdiri sendiri sebagai kata benda (tidak perlu diikuti kata benda lain).\n' +
-          '2. この・その・あの WAJIB diikuti Kata Benda di belakangnya, seperti このりんご (apel ini) atau そのかばん (tas itu).\n' +
-          'Tip mudah untuk pemula: kalau ada kata benda setelahnya, pakai この/その/あの.',
+          'Untuk mengubah kalimat positif menjadi negatif ("bukan"), cukup ganti です menjadi じゃありません:\n' +
+          '• Dalam percakapan sehari-hari yang sopan, pakai じゃありません.\n' +
+          '• Dalam situasi formal atau pidato, pakai ではありません.',
         descEn:
-          'Thing demonstratives have two usage patterns:\n' +
-          '1. これ・それ・あれ stand alone as nouns.\n' +
-          '2. この・その・あの MUST be followed directly by a Noun (e.g., このりんご = this apple, そのかばん = that bag).\n' +
-          'Easy rule: Noun right after -> use この / その / あの.',
+          'To make a noun sentence negative ("is not"), replace です with じゃありません:\n' +
+          '• Use じゃありません in polite daily conversation.\n' +
+          '• Use ではありません in formal writing or speeches.',
         examples: [
           {
-            jp: '[[これ]]はいくらですか。',
-            bunpou: 'これ',
-            id: 'Ini harganya berapa?',
-            maksud: 'これ berdiri sendiri tanpa kata benda di belakangnya.'
+            jp: 'あの人[ひと][[は]]先生[せんせい][[じゃありません]]。',
+            bunpou: '～は～じゃありません',
+            id: 'Orang itu bukan guru.',
+            maksud: 'Menyangkal status orang itu dengan じゃありません.'
           },
           {
-            jp: '[[この]]りんごは甘[あま]いです。',
-            bunpou: 'この + N',
-            id: 'Apel ini manis.',
-            maksud: 'この menempel langsung pada Kata Benda りんご.'
-          },
-          {
-            jp: '[[あの]]山[やま]は高[たか]いです。',
-            bunpou: 'あの + N',
-            id: 'Gunung yang jauh di sana itu tinggi.',
-            maksud: 'あの dipakai karena gunung berada jauh dari pembicara dan lawan bicara.'
+            jp: '私[わたし][[は]]日本人[にほんじん][[じゃありません]]。',
+            bunpou: '～は～じゃありません',
+            id: 'Saya bukan orang Jepang.',
+            maksud: 'Menyangkal kewarganegaraan dengan bentuk sopan.'
           }
         ]
       },
       {
         id: 'bp-n5-3',
         level: 'N5',
-        bab: 'N5 • Bab 3 (Tempat & Lokasi)',
-        pattern: 'ここ・そこ・あそこ / こちら・そちら・あちら',
-        meaningShort: 'Menunjuk lokasi tempat & bentuk sopan untuk arah/tempat/orang',
+        bab: 'N5 • Bab 1 (Perkenalan & Kata Benda)',
+        pattern: 'N1 の N2',
+        meaningShort: 'Menghubungkan dua Kata Benda (kepemilikan, asal, atau jenis)',
         formula:
-          '• Tempat biasa: ここ (di sini) / そこ (di situ) / あそこ (di sana)\n' +
-          '• Bentuk sopan: こちら (arah/tempat/beliau ini) / そちら / あちら',
+          '• Kata Benda 1 (Pemilik / Penjelas) + の + Kata Benda 2 (Benda Utama)\n' +
+          '  (Catatan: Dua Kata Benda TIDAK BOLEH ditempel langsung tanpa の)',
         descId:
-          'Digunakan untuk menunjukkan letak suatu tempat atau arah:\n' +
-          '• ここ: tempat pembicara berada.\n' +
-          '• そこ: tempat dekat lawan bicara.\n' +
-          '• あそこ: tempat yang jauh dari keduanya.\n' +
-          '• こちら・そちら・あちら terdengar lebih sopan dan bisa juga dipakai untuk menunjukkan arah atau orang secara halus.',
+          'Dalam bahasa Jepang, dua Kata Benda tidak boleh langsung dijejerkan begitu saja. Harus disambung dengan partikel の:\n' +
+          '• Kepemilikan: 私のえんぴつ = pensil milik saya.\n' +
+          '• Kategori / isi: 日本語の本 = buku bahasa Jepang.',
         descEn:
-          'Used to indicate locations or directions:\n' +
-          '• ここ: where the speaker is.\n' +
-          '• そこ: near the listener.\n' +
-          '• あそこ: far from both speaker and listener.\n' +
-          '• こちら・そちら・あちら are more polite and can also refer to directions or people politely.',
+          'In Japanese, two Nouns cannot sit directly side-by-side. Connect them with の:\n' +
+          '• Possession: 私のえんぴつ = my pencil.\n' +
+          '• Category: 日本語の本 = Japanese language book.',
         examples: [
           {
-            jp: '教室[きょうしつ]は[[ここ]]です。',
-            bunpou: 'ここ',
-            id: 'Ruang kelas ada di sini.',
-            maksud: 'Menunjukkan lokasi tempat berada saat ini.'
+            jp: 'これは私[わたし][[の]]かばんです。',
+            bunpou: 'N1 の N2',
+            id: 'Ini adalah tas milik saya.',
+            maksud: 'Kata Benda 私 bertemu Kata Benda かばん dihubungkan dengan の.'
           },
           {
-            jp: '受付[うけつけ]は[[あちら]]です。',
-            bunpou: 'あちら',
-            id: 'Bagian resepsionis ada di arah sebelah sana.',
-            maksud: 'Memakai bentuk sopan あちら saat memberi petunjuk arah/tempat.'
+            jp: '日本語[にほんご][[の]]辞書[じしょ]を買[か]いました。',
+            bunpou: 'N1 の N2',
+            id: 'Saya membeli kamus bahasa Jepang.',
+            maksud: '日本語 menjelaskan kategori dari Kata Benda 辞書.'
           }
         ]
       },
       {
         id: 'bp-n5-4',
         level: 'N5',
-        bab: 'N5 • Bab 4 (Keberadaan Benda & Makhluk Hidup)',
-        pattern: '～に～があります / ～に～がいます',
-        meaningShort: 'Menyatakan keberadaan benda mati/tumbuhan (あります) & makhluk hidup (います)',
+        bab: 'N5 • Bab 2 (Kata Tunjuk Benda)',
+        pattern: 'これ・それ・あれ',
+        meaningShort: 'Kata tunjuk benda yang berdiri sendiri tanpa Kata Benda langsung di belakangnya',
         formula:
-          '• Kata Benda Tempat + に + Kata Benda (Benda Mati / Tumbuhan) + が あります\n' +
-          '• Kata Benda Tempat + に + Kata Benda (Manusia / Hewan) + が います',
+          '• これ (Ini — dekat pembicara) + は + N + です\n' +
+          '• それ (Itu — dekat lawan bicara) + は + N + です\n' +
+          '• あれ (Itu — jauh dari keduanya) + は + N + です',
         descId:
-          'Untuk menyatakan keberadaan atau letak sesuatu di suatu tempat:\n' +
-          '• Gunakan あります untuk benda mati, bangunan, pohon/tanaman, atau acara/hal abstrak.\n' +
-          '• Gunakan います untuk manusia dan hewan.\n' +
-          '• Partikel に menandai tempat keberadaan, sedangkan partikel が menandai subjek yang ada.',
+          'Pakai これ / それ / あれ jika langsung diikuti partikel (seperti は atau が) dan TIDAK ada Kata Benda menempel langsung di belakangnya.',
         descEn:
-          'To express existence or location at a place:\n' +
-          '• Use あります for inanimate objects, buildings, plants/trees, or events.\n' +
-          '• Use います for people and animals.\n' +
-          '• に marks the location of existence, while が marks the existing subject.',
+          'Use これ / それ / あれ when standing alone as pronouns before particles like は or が.',
         examples: [
           {
-            jp: '机[つくえ]の上[うえ][[に]]本[ほん][[があります]]。',
-            bunpou: 'に ... があります',
-            id: 'Di atas meja ada buku.',
-            maksud: '本 adalah benda mati sehingga memakai あります setelah partikel が.'
+            jp: '[[これ]]は私[わたし]のノートです。',
+            bunpou: 'これ',
+            id: 'Ini adalah buku catatan saya.',
+            maksud: 'これ berdiri sendiri sebelum partikel は.'
           },
           {
-            jp: '公園[こうえん][[に]]犬[いぬ][[がいます]]。',
-            bunpou: 'に ... がいます',
-            id: 'Di taman ada anjing.',
-            maksud: '犬 adalah makhluk hidup (hewan) sehingga memakai います.'
+            jp: '[[それ]]は何[なん]ですか。',
+            bunpou: 'それ',
+            id: 'Itu (yang di dekatmu) apa?',
+            maksud: 'Menunjuk benda yang berada di dekat lawan bicara.'
           }
         ]
       },
       {
         id: 'bp-n5-5',
         level: 'N5',
-        bab: 'N5 • Bab 5 (Waktu, Tujuan & Kendaraan)',
-        pattern: '～に / ～へ / ～で / ～と',
-        meaningShort: 'Partikel dasar waktu spesifik, arah gerak, kendaraan/alat, & teman',
+        bab: 'N5 • Bab 2 (Kata Tunjuk Benda)',
+        pattern: 'この・その・あの + Kata Benda',
+        meaningShort: 'Kata tunjuk yang wajib menempel langsung di depan Kata Benda',
         formula:
-          '• Waktu spesifik (jam/hari/tanggal) + に + Kata Kerja (V)\n' +
-          '• Tempat tujuan + へ + 行きます / 来ます / 帰ります\n' +
-          '• Alat / Kendaraan / Bahasa + で + V\n' +
-          '• Orang + と + V',
+          '• この + Kata Benda  (Benda ini)\n' +
+          '• その + Kata Benda  (Benda itu, dekatmu)\n' +
+          '• あの + Kata Benda  (Benda itu, jauh)',
         descId:
-          '• に: dipakai pada waktu spesifik seperti 七時に起きます atau 五月三日に.\n' +
-          '• へ: menunjukkan arah tujuan pergi/datang/pulang (学校へ行きます).\n' +
-          '• で: menunjukkan alat transportasi atau sarana (電車で行きます / 鉛筆で書きます).\n' +
-          '• と: menunjukkan teman melakukan kegiatan bersama (友達と食べます).',
+          'Jika setelah kata tunjuk langsung diikuti Kata Benda (seperti buku, apel, orang), jangan pakai これ, melainkan wajib pakai この / その / あの.',
         descEn:
-          '• に: attaches to specific times such as 7:00 or May 3.\n' +
-          '• へ: marks direction of movement (go/come/return to).\n' +
-          '• で: marks transportation or tool used (by train / with a pencil).\n' +
-          '• と: marks a companion doing an action together.',
+          'When followed directly by a Noun, always use この / その / あの instead of これ / それ / あれ.',
         examples: [
           {
-            jp: '毎日[まいにち]七時[しちじ][[に]]起[お]きて、電車[でんしゃ][[で]]学校[がっこう][[へ]]行[い]きます。',
-            bunpou: 'に / で / へ',
-            id: 'Setiap hari bangun jam 7, lalu pergi ke sekolah naik kereta.',
-            maksud: '七時に = waktu jam 7, 電車で = memakai kereta, 学校へ = arah tujuan ke sekolah.'
+            jp: '[[この]]ノートは新[あたら]しいです。',
+            bunpou: 'この + N',
+            id: 'Buku catatan ini baru.',
+            maksud: 'この menempel langsung pada Kata Benda ノート.'
           },
           {
-            jp: '弟[おとうと][[と]]一緒[いっしょ]に宿題[しゅくだい]をします。',
-            bunpou: 'と',
-            id: 'Mengerjakan PR bersama adik laki-laki.',
-            maksud: '弟と menunjukkan orang yang menemani melakukan kegiatan.'
+            jp: '[[あの]]車[くるま]は先生[せんせい]の車[くるま]です。',
+            bunpou: 'あの + N',
+            id: 'Mobil itu (di sana) adalah mobil guru.',
+            maksud: 'あの menempel langsung pada Kata Benda 車.'
           }
         ]
       },
       {
         id: 'bp-n5-6',
         level: 'N5',
-        bab: 'N5 • Bab 6 (Objek, Lokasi Aksi & Ajakan)',
-        pattern: '～を / ～で / ～ませんか / ～ましょう',
-        meaningShort: 'Objek kata kerja transitif, tempat aktivitas, & ajakan sopan',
+        bab: 'N5 • Bab 3 (Tempat & Keberadaan)',
+        pattern: '～に～があります',
+        meaningShort: 'Menyatakan keberadaan benda mati, tumbuhan, atau acara ("Di ... ada ...")',
         formula:
-          '• Objek langsung + を + Kata Kerja Transitif (V)\n' +
-          '• Tempat berlangsungnya kegiatan + で + V\n' +
-          '• Vます (hapus ます) + ませんか (ajakan sopan) / ～ましょう (mari kita...)',
+          '• Tempat + に + Benda Mati / Tumbuhan + が あります',
         descId:
-          '• を: menandai benda yang dikenai tindakan oleh kata kerja aktif (水を飲みます = minum air).\n' +
-          '• で: menandai tempat terjadinya aktivitas (部屋で遊びます = bermain di kamar).\n' +
-          '• ませんか & ましょう: dipakai untuk mengajak teman atau lawan bicara melakukan sesuatu bersama.',
+          'Pakai あります khusus untuk benda tidak bernyawa (buku, meja, sekolah, pohon, acara). Partikel に menunjuk lokasinya, partikel が menunjuk bendanya.',
         descEn:
-          '• を: marks the direct object of an action verb.\n' +
-          '• で: marks the place where an activity happens.\n' +
-          '• ませんか & ましょう: used to invite someone to do an activity.',
+          'Use あります exclusively for inanimate objects, plants, and events. に marks location, が marks the existing item.',
         examples: [
           {
-            jp: '部屋[へや][[で]]ジュース[[を]]飲[の]みます。',
-            bunpou: 'で / を',
-            id: 'Minum jus di kamar.',
-            maksud: '部屋で = tempat melakukan aksi, ジュースを = objek yang diminum.'
+            jp: '机[つくえ]の上[うえ][[に]]りんご[[があります]]。',
+            bunpou: '～に～があります',
+            id: 'Di atas meja ada apel.',
+            maksud: 'りんご adalah benda mati, sehingga memakai あります.'
           },
           {
-            jp: '一緒[いっしょ]に公園[こうえん]へ散歩[さんぽ]し[[ましょう]]。',
-            bunpou: 'ましょう',
-            id: 'Mari kita jalan-jalan ke taman bersama.',
-            maksud: '散歩します dihapus ます (散歩し) + ましょう untuk mengajak.'
+            jp: '駅[えき]の前[まえ][[に]]銀行[ぎんこう][[があります]]。',
+            bunpou: '～に～があります',
+            id: 'Di depan stasiun ada bank.',
+            maksud: '銀行 adalah bangunan (benda mati), sehingga memakai あります.'
           }
         ]
       },
       {
         id: 'bp-n5-7',
         level: 'N5',
-        bab: 'N5 • Bab 7 (Alat, Memberi & Menerima)',
-        pattern: '～で（道具・言葉） / あげます・くれます・もらいます',
-        meaningShort: 'Alat/bahasa yang dipakai & memberi/menerima benda/bantuan',
+        bab: 'N5 • Bab 3 (Tempat & Keberadaan)',
+        pattern: '～に～がいます',
+        meaningShort: 'Menyatakan keberadaan manusia atau hewan ("Di ... ada ...")',
         formula:
-          '• Alat / Bahasa + で + V\n' +
-          '• Pemberi は Penerima に + Benda + を あげます / くれます\n' +
-          '• Penerima は Pemberi に/から + Benda + を もらいます',
+          '• Tempat + に + Manusia / Hewan + が います',
         descId:
-          '• で: menyatakan alat atau bahasa yang digunakan (はしで食べます = makan memakai sumpit).\n' +
-          '• あげます: subjek memberi kepada orang lain (atau hewan/tanaman).\n' +
-          '• くれます: orang lain memberi kepada "saya" (atau anggota keluarga "saya").\n' +
-          '• もらいます: "saya" menerima dari orang lain.',
+          'Pakai います khusus untuk makhluk hidup yang bisa bergerak sendiri (orang, kucing, anjing, ikan). Jangan tertukar dengan あります.',
         descEn:
-          '• で: marks a tool or language used.\n' +
-          '• あげます: subject gives to someone else.\n' +
-          '• くれます: someone else gives to the speaker (or in-group).\n' +
-          '• もらいます: speaker receives from someone.',
+          'Use います exclusively for living beings (people and animals).',
         examples: [
           {
-            jp: 'はし[[で]]ご飯[はん]を食[た]べます。',
-            bunpou: 'で',
-            id: 'Makan nasi menggunakan sumpit.',
-            maksud: 'はし adalah alat makan sehingga memakai partikel で.'
+            jp: '部屋[へや][[に]]猫[ねこ][[がいます]]。',
+            bunpou: '～に～がいます',
+            id: 'Di kamar ada kucing.',
+            maksud: '猫 adalah hewan (makhluk hidup), sehingga memakai います.'
           },
           {
-            jp: '友達[ともだち]に誕生日[たんじょうび]プレゼント[[をもらい]]ました。',
-            bunpou: 'をもらいました',
-            id: 'Saya menerima kado ulang tahun dari teman.',
-            maksud: 'Penerima (saya) menerima barang dari 友達.'
+            jp: '教室[きょうしつ][[に]]学生[がくせい][[がいます]]。',
+            bunpou: '～に～がいます',
+            id: 'Di kelas ada pelajar.',
+            maksud: '学生 adalah manusia, sehingga memakai います.'
           }
         ]
       },
       {
         id: 'bp-n5-8',
         level: 'N5',
-        bab: 'N5 • Bab 8 (Kata Sifat Dasar)',
-        pattern: 'い形容詞・な形容詞 / ～が 好きです・上手です',
-        meaningShort: 'Mengenal Kata Sifat-い & Kata Sifat-な serta menyatakan suka/mahir',
+        bab: 'N5 • Bab 4 (Partikel Aktivitas)',
+        pattern: '～へ 行きます / 来ます / 帰ります',
+        meaningShort: 'Menyatakan arah tujuan perpindahan ("Pergi / Datang / Pulang ke ...")',
         formula:
-          '• Aい: 大きい / 大きくないです / 大きかったです / 大きくなかったです\n' +
-          '• Aな: きれい(な) / きれいです / きれいじゃありません / きれいでした\n' +
-          '• Menempel Kata Benda: Aい + N  |  Aな + な + N\n' +
-          '• Suka / Tidak suka / Mahir / Tidak mahir: N + が 好きです / 嫌いです / 上手です / 下手です',
+          '• Tempat Tujuan + へ (dibaca "e") + 行きます / 来ます / 帰ります',
         descId:
-          'Untuk pemula (bahkan anak SD pun mudah membedakannya):\n' +
-          '• Kata Sifat-い selalu berakhiran い pada bentuk dasarnya (seperti 大きい, 楽しい, 甘い). Saat dinegatifkan, い diganti menjadi くないです.\n' +
-          '• Kata Sifat-な bila diletakkan di depan Kata Benda harus ditambah な (seperti きれいな花 = bunga yang cantik), dan bila di akhir kalimat memakai です / じゃありません.\n' +
-          '• Untuk menyatakan suka atau pandai pada suatu hal, pakai partikel が (例: りんごが好きです).',
+          'Partikel へ ditulis dengan hiragana "he", tetapi saat menjadi partikel arah tujuan WAJIB dibaca "e". Selalu berpasangan dengan kata kerja berpindah tempat.',
         descEn:
-          'Easy rules for beginners:\n' +
-          '• i-Adjectives end in い in their basic form (e.g., 大きい, 楽しい). To negate, drop い and add くないです.\n' +
-          '• na-Adjectives take な right before a Noun (e.g., きれいな花), and use です / じゃありません at the end.\n' +
-          '• Use が with 好き / 嫌い / 上手 / 下手.',
+          'The directional particle へ is written "he" but ALWAYS pronounced "e", paired with movement verbs.',
         examples: [
           {
-            jp: '私[わたし]は犬[いぬ][[が好きです]]。',
-            bunpou: 'が好きです',
-            id: 'Saya suka anjing.',
-            maksud: 'Objek yang disukai (犬) diikuti partikel が lalu 好きです.'
+            jp: '明日[あした]、東京[とうきょう][[へ]]行[い]きます。',
+            bunpou: '～へ行きます',
+            id: 'Besok saya pergi ke Tokyo.',
+            maksud: '東京 adalah tujuan pergi, diikuti partikel へ.'
           },
           {
-            jp: '[[きれい]]な花[はな]がたくさん咲[さ]いています。',
-            bunpou: 'な + 花',
-            id: 'Bunga-bunga yang indah sedang bermekaran banyak.',
-            maksud: 'きれい adalah Kata Sifat-な, jadi memakai な sebelum Kata Benda 花.'
+            jp: '何時[なんじ]にうち[[へ]]帰[かえ]りますか。',
+            bunpou: '～へ帰ります',
+            id: 'Jam berapa pulang ke rumah?',
+            maksud: 'うち adalah tujuan pulang, diikuti partikel へ.'
           }
         ]
       },
       {
         id: 'bp-n5-9',
         level: 'N5',
-        bab: 'N5 • Bab 9 (Punya, Mengerti & Tingkat)',
-        pattern: '～が あります / ～が わかります / とても・あまり',
-        meaningShort: 'Memiliki sesuatu, memahami sesuatu, & keterangan tingkat (sangat / tidak terlalu)',
+        bab: 'N5 • Bab 4 (Partikel Aktivitas)',
+        pattern: '～で (Alat, Kendaraan & Tempat Kegiatan)',
+        meaningShort: 'Menyatakan sarana transportasi, alat, atau lokasi terjadinya aktivitas',
         formula:
-          '• Punya benda / jadwal: N + が あります  |  Mengerti: N + が わかります\n' +
-          '• とても + Kalimat Positif ("sangat...")\n' +
-          '• あまり + Kalimat Negatif ("tidak terlalu...")',
+          '• Kendaraan / Alat + で + V  (Naik bus / Menggunakan sumpit)\n' +
+          '• Tempat Aktivitas + で + V  (Belajar di perpustakaan / Makan di kantin)',
         descId:
-          '• あります selain berarti "ada (tempat)", juga bisa berarti "mempunyai" (例: 時間がありません = tidak punya waktu).\n' +
-          '• わかります berarti "mengerti / paham" (例: 日本語が少しわかります = sedikit mengerti bahasa Jepang).\n' +
-          '• Pasangan kata keterangan tingkat: とても selalu berpasangan dengan kalimat positif, sedangkan あまり selalu berpasangan dengan kalimat negatif.',
+          'Partikel で punya dua fungsi utama di N5:\n' +
+          '1. Menunjuk kendaraan atau alat (バスで = naik bus, はしで = memakai sumpit).\n' +
+          '2. Menunjuk tempat berlangsungnya suatu aksi aktif (図書館で勉強します = belajar di perpustakaan).',
         descEn:
-          '• あります can also express having/possessing (e.g., having time or plans).\n' +
-          '• わかります means to understand/know.\n' +
-          '• とても pairs with positive sentences ("very"), while あまり pairs with negative sentences ("not very").',
+          'Particle で has two key N5 roles:\n' +
+          '1. Means/tool/transport (by bus, with chopsticks).\n' +
+          '2. Location where an active action takes place.',
         examples: [
           {
-            jp: '[[とても]]暑[あつ]いです。',
-            bunpou: 'とても + Positif',
-            id: 'Sangat panas.',
-            maksud: 'とても memperkuat kata sifat positif 暑いです.'
+            jp: 'バス[[で]]学校[がっこう]へ行[い]きます。',
+            bunpou: 'Kendaraan + で',
+            id: 'Pergi ke sekolah naik bus.',
+            maksud: 'バス adalah sarana transportasi, sehingga memakai で.'
           },
           {
-            jp: '今日[きょう]は[[あまり]]寒[さむ]く[[ありません]]。',
-            bunpou: 'あまり + Negatif',
-            id: 'Hari ini tidak terlalu dingin.',
-            maksud: 'あまり berpasangan dengan bentuk negatif 寒くありません.'
+            jp: '図書館[としょかん][[で]]本[ほん]を読[よ]みます。',
+            bunpou: 'Tempat + で',
+            id: 'Membaca buku di perpustakaan.',
+            maksud: '図書館 adalah tempat berlangsungnya kegiatan membaca.'
           }
         ]
       },
       {
         id: 'bp-n5-10',
         level: 'N5',
-        bab: 'N5 • Bab 10 & 11 (Bentuk-て, Keinginan & Pengalaman)',
-        pattern: '～ています / ～たいです / ～たことがあります / ～なければなりません',
-        meaningShort: 'Sedang terjadi, ingin melakukan, pernah mengalami, & harus melakukan',
+        bab: 'N5 • Bab 5 (Kata Sifat & Kesukaan)',
+        pattern: '～が好きです / ～が上手です',
+        meaningShort: 'Menyatakan kesukaan atau keahlian menggunakan partikel が',
         formula:
-          '• Vて + います (sedang berlangsung / keadaan)\n' +
-          '• Vます (hapus ます) + たいです (ingin melakukan)\n' +
-          '• Vた + ことがあります (pernah melakukan)\n' +
-          '• Vない (hapus ない) + なければなりません (harus melakukan)',
+          '• Kata Benda (Objek) + が 好きです / 嫌いです\n' +
+          '• Kata Benda (Keahlian) + が 上手です / 下手です',
         descId:
-          '• Vて + います: untuk aksi yang sedang berjalan saat ini (今食べています = sekarang sedang makan).\n' +
-          '• Vます (hapus ます) + たいです: menyatakan keinginan melakukan tindakan (遊びたいです = ingin bermain).\n' +
-          '• Vた + ことがあります: menyatakan pengalaman masa lalu (動物園へ行ったことがあります = pernah pergi ke kebun binatang).\n' +
-          '• Vない (hapus ない) + なければなりません: menyatakan kewajiban ("harus...").',
+          'Dalam bahasa Indonesia kita bilang "suka apel" atau "pandai menggambar", namun dalam bahasa Jepang objek dari 好き (suka) dan 上手 (pandai) wajib memakai partikel が (bukan を).',
         descEn:
-          '• Vて + います: action in progress or continuing state.\n' +
-          '• Vます stem + たいです: desire to do an action.\n' +
-          '• Vた + ことがあります: past experience.\n' +
-          '• Vない stem + なければなりません: obligation ("must / have to").',
+          'Objects of 好き (like), 嫌い (dislike), 上手 (good at), and 下手 (poor at) take the particle が.',
         examples: [
           {
-            jp: '今[いま]、弟[おとうと]はゲームを[[しています]]。',
-            bunpou: 'しています',
-            id: 'Sekarang adik laki-laki sedang bermain game.',
-            maksud: 'Bentuk-て (して) + います menyatakan kegiatan yang sedang berlangsung sekarang.'
+            jp: '私[わたし]は日本料理[にほんりょうり][[が好[す]きです]]。',
+            bunpou: '～が好きです',
+            id: 'Saya suka masakan Jepang.',
+            maksud: 'Objek kesukaan 日本料理 diikuti partikel が.'
           },
           {
-            jp: '夏休[なつやす]みに海[うみ]へ[[行[い]きたいです]]。',
-            bunpou: '行きたいです',
-            id: 'Saat libur musim panas saya ingin pergi ke laut.',
-            maksud: '行きます dihapus ます (行き) + たいです menyatakan keinginan.'
-          },
-          {
-            jp: '宿題[しゅくだい]を[[しなければなりません]]。',
-            bunpou: 'しなければなりません',
-            id: 'Saya harus mengerjakan PR.',
-            maksud: 'しない dihapus ない (し) + なければなりません menyatakan kewajiban.'
+            jp: '妹[いもうと]は絵[え][[が上手[じょうず]です]]。',
+            bunpou: '～が上手です',
+            id: 'Adik perempuan pandai menggambar.',
+            maksud: 'Objek keahlian 絵 diikuti partikel が + 上手です.'
           }
         ]
       },
       {
-        id: 'bp-n4-1',
-        level: 'N4',
-        bab: 'N4 • Bab 1 (Bentuk Potensial & Kemampuan)',
-        pattern: 'V可能形 / ～ようになります / ～ようにします',
-        meaningShort: 'Bentuk "bisa", perubahan menjadi bisa, & membiasakan diri',
+        id: 'bp-n5-11',
+        level: 'N5',
+        bab: 'N5 • Bab 6 (Bentuk-て, Keinginan & Pengalaman)',
+        pattern: 'Vています',
+        meaningShort: 'Menyatakan kegiatan yang sedang berlangsung sekarang ("Sedang ...")',
         formula:
-          '• Kelompok I: u -> e + る (書く -> 書ける)\n' +
-          '• Kelompok II: hapus る + られる (食べる -> 食べられる)\n' +
-          '• Kelompok III: する -> できる / 来る -> こられる\n' +
-          '• Perubahan: V辞書形 / Vない + ようになります  |  Kebiasaan: V辞書形 / Vない + ようにします',
+          '• Kata Kerja Bentuk-て (Vて) + います',
         descId:
-          'Pada level N4, kemampuan bisa dinyatakan langsung dengan bentuk potensial kata kerja (seperti 泳げる = bisa berenang, 食べられる = bisa makan).\n' +
-          '• ようになります berarti perubahan dari tidak bisa menjadi bisa (atau mulai menjadi kebiasaan).\n' +
-          '• ようにします berarti usaha sadar untuk melakukan atau tidak melakukan sesuatu.',
+          'Ubah kata kerja ke Bentuk-て lalu tambahkan います untuk menyatakan kegiatan yang tepat sedang dilakukan pada saat berbicara.',
         descEn:
-          'At N4, ability can be expressed directly via the potential verb form.\n' +
-          '• ようになります expresses a change from unable to able (or a new habit forming).\n' +
-          '• ようにします expresses a conscious effort to do or avoid something.',
+          'Combine the て-form of a verb with います to express an action currently in progress.',
         examples: [
           {
-            jp: '漢字[かんじ]が[[読[よ]めるようになりました]]。',
-            bunpou: '読めるようになりました',
-            id: 'Saya jadi bisa membaca kanji.',
-            maksud: 'Bentuk potensial 読める bertemu ようになりました menunjukkan perubahan kemampuan.'
+            jp: '今[いま]、弟[おとうと]は宿題[しゅくだい]を[[しています]]。',
+            bunpou: 'Vています',
+            id: 'Sekarang adik laki-laki sedang mengerjakan PR.',
+            maksud: 'Bentuk-て して + います menandakan sedang berlangsung.'
           },
           {
-            jp: '毎日[まいにち]、早[はや]く[[寝[ね]るようにしています]]。',
-            bunpou: '寝るようにしています',
-            id: 'Setiap hari saya membiasakan tidur cepat.',
-            maksud: 'Menunjukkan usaha rutin yang disengaja oleh pembicara.'
+            jp: '雨[あめ]が降[ふ][[っています]]。',
+            bunpou: 'Vています',
+            id: 'Hujan sedang turun.',
+            maksud: '降って + います menyatakan hujan sedang berlangsung.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n5-12',
+        level: 'N5',
+        bab: 'N5 • Bab 6 (Bentuk-て, Keinginan & Pengalaman)',
+        pattern: 'Vます(hapus ます) + たいです',
+        meaningShort: 'Menyatakan keinginan melakukan sesuatu ("Ingin ...")',
+        formula:
+          '• Kata Kerja Bentuk-ます (hapus ます) + たいです\n' +
+          '• Negatif: Vます(hapus ます) + たくないです',
+        descId:
+          'Ambil bentuk ます dari kata kerja, buang ます di belakangnya, lalu tempelkan たいです (contoh: 行きます → 行きたいです = ingin pergi).',
+        descEn:
+          'Drop ます from the polite verb stem and attach たいです to express desire to do an action.',
+        examples: [
+          {
+            jp: '来年[らいねん]、日本[にほん]へ行[い][[きたいです]]。',
+            bunpou: '～たいです',
+            id: 'Tahun depan saya ingin pergi ke Jepang.',
+            maksud: '行きます dibuang ます menjadi 行き + たいです.'
+          },
+          {
+            jp: '冷[つめ]たい水[みず]を飲[の][[みたいです]]。',
+            bunpou: '～みたいです',
+            id: 'Saya ingin minum air dingin.',
+            maksud: '飲みます dibuang ます menjadi 飲み + たいです.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n5-13',
+        level: 'N5',
+        bab: 'N5 • Bab 6 (Bentuk-て, Keinginan & Pengalaman)',
+        pattern: 'Vたことがあります',
+        meaningShort: 'Menceritakan pengalaman di masa lalu ("Pernah ...")',
+        formula:
+          '• Kata Kerja Bentuk-た (Vた) + ことがあります  (Pernah)\n' +
+          '• Kata Kerja Bentuk-た (Vた) + ことがありません  (Belum pernah)',
+        descId:
+          'Gunakan pola ini untuk menceritakan pengalaman hidup yang pernah dialami setidaknya satu kali di masa lalu.',
+        descEn:
+          'Use V-ta + ことがあります to talk about past life experiences.',
+        examples: [
+          {
+            jp: '富士山[ふじさん]に登[のぼ][[ったことがあります]]。',
+            bunpou: 'Vたことがあります',
+            id: 'Saya pernah mendaki Gunung Fuji.',
+            maksud: 'Bentuk-た 登った + ことがあります menyatakan pengalaman.'
+          },
+          {
+            jp: 'すしを食[た][[べたことがありません]]。',
+            bunpou: 'Vたことがありません',
+            id: 'Saya belum pernah makan sushi.',
+            maksud: 'Menyatakan belum pernah mengalami makan sushi.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n5-14',
+        level: 'N5',
+        bab: 'N5 • Bab 7 (Izin, Larangan & Kewajiban)',
+        pattern: 'Vてもいいですか',
+        meaningShort: 'Meminta izin dengan sopan ("Bolehkah saya ...?")',
+        formula:
+          '• Kata Kerja Bentuk-て (Vて) + もいいですか',
+        descId:
+          'Ubah kata kerja ke Bentuk-て lalu tambahkan もいいですか untuk meminta izin melakukan sesuatu.',
+        descEn:
+          'Use V-te + もいいですか to politely ask permission to do something.',
+        examples: [
+          {
+            jp: 'ここで写真[しゃしん]を撮[と][[ってもいいですか]]。',
+            bunpou: 'Vてもいいですか',
+            id: 'Bolehkah saya mengambil foto di sini?',
+            maksud: 'Bentuk-て 撮って + もいいですか untuk meminta izin.'
+          },
+          {
+            jp: 'このペンを使[つか][[ってもいいですか]]。',
+            bunpou: 'Vてもいいですか',
+            id: 'Bolehkah saya memakai pulpen ini?',
+            maksud: 'Meminta izin meminjam/memakai barang.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n5-15',
+        level: 'N5',
+        bab: 'N5 • Bab 7 (Izin, Larangan & Kewajiban)',
+        pattern: 'Vてはいけません',
+        meaningShort: 'Menyatakan larangan tegas ("Tidak boleh / Dilarang ...")',
+        formula:
+          '• Kata Kerja Bentuk-て (Vて) + はいけません',
+        descId:
+          'Digunakan untuk menyatakan peraturan atau larangan tegas yang tidak boleh dilanggar.',
+        descEn:
+          'Used to express strict rules or prohibitions ("must not / may not").',
+        examples: [
+          {
+            jp: 'ここでたばこを吸[す][[ってはいけません]]。',
+            bunpou: 'Vてはいけません',
+            id: 'Dilarang merokok di sini.',
+            maksud: 'Larangan tegas memakai Vて + はいけません.'
+          },
+          {
+            jp: '教室[きょうしつ]で携帯[けいたい]を使[つか][[ってはいけません]]。',
+            bunpou: 'Vてはいけません',
+            id: 'Tidak boleh menggunakan ponsel di dalam kelas.',
+            maksud: 'Aturan larangan di lingkungan sekolah.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n5-16',
+        level: 'N5',
+        bab: 'N5 • Bab 7 (Izin, Larangan & Kewajiban)',
+        pattern: 'Vない(hapus ない) + なければなりません',
+        meaningShort: 'Menyatakan keharusan atau kewajiban ("Harus ...")',
+        formula:
+          '• Kata Kerja Bentuk-ない (hapus ない) + なければなりません',
+        descId:
+          'Ambil bentuk ない dari kata kerja, buang huruf ない di belakang, lalu sambung dengan なければなりません (contoh: 飲まない → 飲まなければなりません = harus minum).',
+        descEn:
+          'Drop ない from the negative verb stem and attach なければなりません to express obligation ("must / have to").',
+        examples: [
+          {
+            jp: '毎日[まいにち]薬[くすり]を飲[の][[まなければなりません]]。',
+            bunpou: '～なければなりません',
+            id: 'Setiap hari harus minum obat.',
+            maksud: '飲まない dibuang ない menjadi 飲ま + なければなりません.'
+          },
+          {
+            jp: '明日[あした]は早[はや]く起[お][[きなければなりません]]。',
+            bunpou: '～なければなりません',
+            id: 'Besok saya harus bangun pagi.',
+            maksud: '起きない dibuang ない menjadi 起き + なければなりません.'
+          }
+        ]
+      },
+
+      // === N4 ===
+      {
+        id: 'bp-n4-1',
+        level: 'N4',
+        bab: 'N4 • Bab 1 (Kemampuan & Perubahan)',
+        pattern: '～ようになります',
+        meaningShort: 'Menyatakan perubahan kemampuan dari tidak bisa menjadi bisa',
+        formula:
+          '• V辞書形 / V可能形 / Vない + ようになります',
+        descId:
+          'Dipakai ketika suatu kemampuan atau kebiasaan baru tercapai setelah melalui proses latihan atau berjalannya waktu.',
+        descEn:
+          'Expresses a gradual change in ability or habit (coming to be able to do something).',
+        examples: [
+          {
+            jp: '毎日[まいにち]練習[れんしゅう]して、漢字[かんじ]が[[書[か]けるようになりました]]。',
+            bunpou: '～ようになりました',
+            id: 'Karena berlatih setiap hari, saya jadi bisa menulis kanji.',
+            maksud: 'Bentuk bisa 書ける + ようになりました menunjukkan perubahan kemampuan.'
+          },
+          {
+            jp: '日本語[にほんご]が少[すこ]し話[はな][[せるようになりました]]。',
+            bunpou: '～ようになりました',
+            id: 'Saya sudah mulai bisa berbicara bahasa Jepang sedikit.',
+            maksud: 'Perubahan kemampuan berbicara bahasa Jepang.'
           }
         ]
       },
       {
         id: 'bp-n4-2',
         level: 'N4',
-        bab: 'N4 • Bab 2 (Dugaan & Kabar)',
-        pattern: '～そうです（様態） vs ～そうです（伝聞）',
-        meaningShort: 'Kelihatannya (visual) vs Katanya (kabar orang lain)',
+        bab: 'N4 • Bab 1 (Kemampuan & Perubahan)',
+        pattern: '～ようにします',
+        meaningShort: 'Berusaha membiasakan diri melakukan hal baik secara rutin',
         formula:
-          '• [Kelihatannya]: Vます (hapus ます) / Aい (hapus い) / Aな (hapus な) + そうです  (例外: よい→よさそう, ない→なさそう)\n' +
-          '• [Katanya]: Bentuk Biasa / 普通形 (Aな+だ / N+だ) + そうです',
+          '• V辞書形 / Vない + ようにします / ようにしています',
         descId:
-          'Meski tulisannya sama (そうです), aturan sambungan dan maknanya berbeda:\n' +
-          '• そうです (kelihatannya): Menempel pada pangkal Vます atau akar kata sifat; berdasarkan pengamatan mata.\n' +
-          '• そうです (katanya): Menempel pada bentuk biasa (plain form); menyampaikan informasi dari orang lain atau berita.',
+          'Menunjukkan usaha sadar dari pembicara untuk menjaga perilaku atau kebiasaan positif secara berkelanjutan.',
         descEn:
-          'Although written identically as そうです, attachment rules and meanings differ:\n' +
-          '• Appearance ("looks like"): attaches to ます-stem or adjective stem based on visual observation.\n' +
-          '• Hearsay ("I heard"): attaches to plain form to report information from others.',
+          'Expresses making a conscious effort to form or maintain a good habit.',
         examples: [
           {
-            jp: '空[そら]が暗[くら]いので、雨[あめ]が[[降[ふ]りそう]]です。',
-            bunpou: '降りそう',
-            id: 'Karena langit gelap, kelihatannya akan turun hujan.',
-            maksud: '降ります dihapus ます (降り) + そう karena terlihat dari kondisi langit.'
+            jp: '野菜[やさい]をたくさん[[食[た]べるようにしています]]。',
+            bunpou: '～ようにしています',
+            id: 'Saya berusaha membiasakan diri makan banyak sayur.',
+            maksud: 'V辞書形 (食べる) + ようにしています menunjukkan usaha rutin.'
           },
           {
-            jp: '天気予報[てんきよほう]によると、明日[あした]は[[晴[は]れるそうです]]。',
-            bunpou: '晴れるそうです',
-            id: 'Menurut prakiraan cuaca, katanya besok cerah.',
-            maksud: 'Bentuk kamus 晴れる + そうです menandakan info dari sumber lain.'
+            jp: '遅刻[ちこく]し[[ないようにします]]。',
+            bunpou: '～ようにします',
+            id: 'Saya akan berusaha agar tidak terlambat.',
+            maksud: 'Vない (遅刻しない) + ようにします.'
           }
         ]
       },
       {
         id: 'bp-n4-3',
         level: 'N4',
-        bab: 'N4 • Bab 3 (Tujuan & Keputusan)',
-        pattern: '～ために / ～ことにします・ことになります / ～つもりです・予定です',
-        meaningShort: 'Tujuan/demi, keputusan pribadi vs keputusan bersama/aturan, rencana & jadwal',
+        bab: 'N4 • Bab 2 (Dugaan & Kabar)',
+        pattern: '～そうです（様態 — Kelihatannya）',
+        meaningShort: 'Dugaan langsung berdasarkan apa yang terlihat oleh mata',
         formula:
-          '• Tujuan: V辞書形 + ために  |  Kata Benda + の + ために\n' +
-          '• Keputusan sendiri: V辞書形 / Vない + ことにします  |  Keputusan luar/aturan: V辞書形 / Vない + ことになります\n' +
-          '• Niat/Rencana: V辞書形 / Vない + つもりです  |  Jadwal: V辞書形 / N + の + 予定です',
+          '• Vます (hapus ます) + そうです\n' +
+          '• Aい (hapus い) + そうです  (Pengecualian: いい → よさそうです)\n' +
+          '• Aな (hapus な) + そうです',
         descId:
-          '• ために: menyatakan tujuan yang jelas atau manfaat ("demi/untuk...").\n' +
-          '• ことにします vs ことになります: ことにします adalah keputusan pribadi pembicara; ことになります adalah keputusan pihak luar, perusahaan, atau aturan.\n' +
-          '• 予定です biasanya dipakai untuk jadwal/rencana yang lebih pasti dibanding つもりです.',
+          'Digunakan saat kamu melihat wujud benda atau suasana secara langsung lalu menebak keadaannya (kelihatannya enak, kelihatannya akan hujan).',
         descEn:
-          '• ために: expresses a clear goal or purpose ("in order to / for the sake of...").\n' +
-          '• ことにします vs ことになります: ことにします is a personal decision; ことになります reflects an external decision or policy.\n' +
-          '• 予定です often conveys a more concrete schedule than つもりです.',
+          'Used for visual impressions ("looks like ~") based on direct observation.',
         examples: [
           {
-            jp: '日本[にほん]へ留学[りゅうがく]する[[ために]]、お金[かね]を貯[た]めています。',
-            bunpou: 'するために',
-            id: 'Demi studi ke Jepang, saya sedang menabung uang.',
-            maksud: 'V辞書形 (留学する) + ために menjelaskan tujuan menabung.'
+            jp: 'このケーキはとても[[おいしそう]]です。',
+            bunpou: 'Aい(hapus い) + そう',
+            id: 'Kue ini kelihatannya sangat enak.',
+            maksud: 'おいしい dibuang い menjadi おいし + そう berdasarkan tampilan kue.'
           },
           {
-            jp: '来月[らいげつ]から、大阪[おおさか]へ転勤[てんきん]する[[ことになりました]]。',
-            bunpou: 'ことになりました',
-            id: 'Mulai bulan depan, diputuskan bahwa saya pindah tugas ke Osaka.',
-            maksud: 'Menggunakan ことになりました karena keputusan berasal dari pihak perusahaan.'
+            jp: '今[いま]にも雨[あめ]が降[ふ][[りそうです]]。',
+            bunpou: 'Vます(hapus ます) + そう',
+            id: 'Kelihatannya sebentar lagi akan turun hujan.',
+            maksud: '降ります dibuang ます menjadi 降り + そうです.'
           }
         ]
       },
       {
         id: 'bp-n4-4',
         level: 'N4',
-        bab: 'N4 • Bab 4 (Bentuk-て Lanjutan & Cara)',
-        pattern: '～ておきます / ～てしまいます / ～てみます / ～ながら / ～ないで',
-        meaningShort: 'Persiapan awal, tuntas/menyesal, mencoba, sambil, dan tanpa melakukan',
+        bab: 'N4 • Bab 2 (Dugaan & Kabar)',
+        pattern: '～そうです（伝聞 — Katanya）',
+        meaningShort: 'Menyampaikan kabar atau informasi yang didengar dari sumber lain',
         formula:
-          '• Persiapan: Vて + おきます  |  Tuntas / Menyesal: Vて + しまいます  |  Mencoba: Vて + みます\n' +
-          '• Bersamaan: Vます (hapus ます) + ながら、V2\n' +
-          '• Tanpa melakukan: Vない (hapus ない) + で、V2',
+          '• 普通形 (Bentuk Biasa: V / Aい / Aな+だ / N+だ) + そうです',
         descId:
-          '• ～ておきます: melakukan suatu tindakan sebagai persiapan sebelum kegiatan berikutnya (misalnya memesan tempat atau menyiapkan bahan).\n' +
-          '• ～てしまいます: menunjukkan aksi yang sudah selesai seluruhnya atau nuansa menyesal/tidak sengaja.\n' +
-          '• ～ながら: menggabungkan dua kegiatan yang dilakukan bersamaan oleh subjek yang sama (fokus pada aksi utama di belakang).',
+          'Berbeda dengan "kelihatannya", pola kabar ini menyambung pada Bentuk Biasa utuh (tanpa membuang い atau ます) untuk menyampaikan berita dari TV, koran, atau teman.',
         descEn:
-          '• ～ておきます: doing something in advance as preparation.\n' +
-          '• ～てしまいます: completing something entirely, or expressing regret/unintentionality.\n' +
-          '• ～ながら: doing two actions simultaneously (main focus is on the second verb).',
+          'Attaches to the complete plain form to report hearsay ("I heard that ~").',
         examples: [
           {
-            jp: '旅行[りょこう]の前[まえ]に、ホテルを予約[よやく]し[[ておきます]]。',
-            bunpou: 'ておきます',
-            id: 'Sebelum perjalanan, saya pesan hotel terlebih dahulu.',
-            maksud: '予約して + おきます menunjukkan tindakan persiapan sebelum berangkat.'
+            jp: 'ニュースによると、明日[あした]は雪[ゆき]が[[降[ふ]るそうです]]。',
+            bunpou: '普通形 + そうです',
+            id: 'Menurut berita, katanya besok akan turun salju.',
+            maksud: 'Bentuk kamus 降る + そうです menyampaikan informasi dari berita.'
           },
           {
-            jp: '音楽[おんがく]を聴[き]き[[ながら]]、散歩[さんぽ]します。',
-            bunpou: 'ながら',
-            id: 'Sambil mendengarkan musik, saya berjalan-jalan.',
-            maksud: '聴きます dihapus ます (聴き) + ながら untuk kegiatan yang berlangsung bersamaan.'
+            jp: 'あの店[みせ]のラーメンはおいしい[[そうです]]。',
+            bunpou: '普通形 + そうです',
+            id: 'Katanya ramen di toko itu enak.',
+            maksud: 'Kata sifat い tetap utuh (おいしい) sebelum そうです.'
           }
         ]
       },
       {
         id: 'bp-n4-5',
         level: 'N4',
-        bab: 'N4 • Bab 5 (Kemungkinan, Keyakinan & Kontras)',
-        pattern: '～ようです / ～みたいです / ～らしいです / ～はずです / ～かもしれません / ～のに',
-        meaningShort: 'Sepertinya, tampaknya/khas, pasti/seharusnya, mungkin, dan padahal',
+        bab: 'N4 • Bab 3 (Tujuan & Keputusan)',
+        pattern: '～ために',
+        meaningShort: 'Menyatakan tujuan yang jelas ("Demi / Untuk ...")',
         formula:
-          '• 普通形 (Aな/N tanpa だ) + ようです / みたいです / かもしれません\n' +
-          '• 普通形 (Aな+な / N+の) + はずです / のに\n' +
-          '• らしいです: 普通形 (Aな+だ / N+だ) + らしいです',
+          '• V辞書形 + ために\n' +
+          '• Kata Benda + の + ために',
         descId:
-          '• ようです & みたいです: menyatakan dugaan berdasarkan pengamatan/indera (みたいです lebih santai/percakapan).\n' +
-          '• はずです: keyakinan logis berdasarkan alasan/fakta ("seharusnya...").\n' +
-          '• かもしれません: kemungkinan sekitar 50% ("mungkin...").\n' +
-          '• のに: menyatakan hasil yang bertentangan dengan harapan disertai rasa heran/kecewa ("padahal...").',
+          'Menjelaskan target atau tujuan yang ingin dicapai. Ingat: jika di depannya Kata Benda, wajib sisipkan partikel の sebelum ために.',
         descEn:
-          '• ようです / みたいです: guesses/impressions based on observation (みたいです is more conversational).\n' +
-          '• はずです: logical expectation backed by evidence ("should / is supposed to").\n' +
-          '• かもしれません: possibility ("maybe / might").\n' +
-          '• のに: unexpected contrast with a tone of disappointment or surprise ("even though / despite").',
+          'Expresses a clear goal or purpose ("in order to / for the sake of").',
         examples: [
           {
-            jp: '彼[かれ]は毎日[まいにち]練習[れんしゅう]している[[はず]]です。',
-            bunpou: 'はず',
-            id: 'Seharusnya dia berlatih setiap hari.',
-            maksud: 'Bentuk-ている + はずです menunjukkan keyakinan logis berdasarkan fakta latihan.'
+            jp: '健康[けんこう][[のために]]、毎日[まいにち]走[はし]っています。',
+            bunpou: 'N + のために',
+            id: 'Demi kesehatan, saya berlari setiap hari.',
+            maksud: 'Kata Benda 健康 + の + ために menjelaskan tujuan olahraga.'
           },
           {
-            jp: '薬[くすり]を飲[の]ん[[だのに]]、まだ熱[ねつ]が下[さ]がりません。',
-            bunpou: 'だのに',
-            id: 'Padahal sudah minum obat, panasnya belum juga turun.',
-            maksud: 'Bentuk lampau 飲んだ + のに menunjukkan kontras yang mengecewakan.'
+            jp: '日本[にほん]へ留学[りゅうがく]する[[ために]]、貯金[ちょきん]しています。',
+            bunpou: 'V辞書形 + ために',
+            id: 'Demi bersekolah ke luar negeri di Jepang, saya menabung.',
+            maksud: 'Bentuk kamus 留学する + ために menyatakan tujuan.'
           }
         ]
       },
       {
         id: 'bp-n4-6',
         level: 'N4',
-        bab: 'N4 • Bab 6 (Empat Bentuk Pengandaian)',
-        pattern: '～たら / ～ば / ～なら / ～ても',
-        meaningShort: 'Empat pola pengandaian ("kalau/setelah", "jika syarat", "kalau soal itu", "meskipun")',
+        bab: 'N4 • Bab 3 (Tujuan & Keputusan)',
+        pattern: '～ことにします vs ～ことになります',
+        meaningShort: 'Keputusan diri sendiri vs Keputusan dari pihak luar / aturan',
         formula:
-          '• ～たら: Vた→たら / Aい→かったら / Aな→だったら / N→だったら\n' +
-          '• ～ば: Vえ段→ば / Aい→ければ / Aな→なら / N→なら\n' +
-          '• ～なら: N / 普通形 + なら\n' +
-          '• ～ても: Vて→も / Aい→くても / Aな→でも / N→でも',
+          '• Keputusan sendiri: V辞書形 / Vない + ことにします\n' +
+          '• Keputusan luar / aturan: V辞書形 / Vない + ことになります',
         descId:
-          '• ～たら: paling serbaguna; bisa berarti "kalau" maupun "setelah selesai (Vたら)".\n' +
-          '• ～ば: menekankan syarat umum/logis ("jika A, maka B").\n' +
-          '• ～なら: menanggapi topik yang baru disebutkan lawan bicara ("kalau begitu / kalau mengenai...").\n' +
-          '• ～ても: pengandaian bertentangan ("meskipun...").',
+          '• ～ことにします = kamu sendiri yang mengambil keputusan.\n' +
+          '• ～ことになります = sekolah, perusahaan, atau aturan yang memutuskan untukmu.',
         descEn:
-          '• ～たら: versatile conditional meaning "if" or "once/after (for verbs)".\n' +
-          '• ～ば: conditional emphasizing logical condition ("if A, then B").\n' +
-          '• ～なら: topic-reactive conditional ("if it\'s about / in that case").\n' +
-          '• ～ても: concessive conditional ("even if / even though").',
+          '• ～ことにします = personal decision made by the speaker.\n' +
+          '• ～ことになります = decision made externally by an organization or rule.',
         examples: [
           {
-            jp: '日本[にほん]へ行[い]っ[[たら]]、写真[しゃしん]をたくさん撮[と]りたいです。',
-            bunpou: 'ったら',
-            id: 'Kalau/setelah pergi ke Jepang, saya ingin banyak mengambil foto.',
-            maksud: 'Bentuk-た 行った diubah menjadi 行ったら.'
+            jp: '毎日[まいにち]2時間[じかん]勉強[べんきょう]する[[ことにしました]]。',
+            bunpou: '～ことにしました',
+            id: 'Saya memutuskan untuk belajar 2 jam setiap hari.',
+            maksud: 'Keputusan pribadi pembicara memakai ことにしました.'
           },
           {
-            jp: '雨[あめ]が降[ふ]っ[[ても]]、試合[しあい]は行[おこな]います。',
-            bunpou: 'っても',
-            id: 'Meskipun turun hujan, pertandingan tetap diadakan.',
-            maksud: 'Bentuk-て 降って + も menyatakan kondisi yang tidak menghalangi hasil.'
+            jp: '来月[らいげつ]から東京[とうきょう]で働[はたら]く[[ことになりました]]。',
+            bunpou: '～ことになりました',
+            id: 'Diputuskan bahwa mulai bulan depan saya bekerja di Tokyo.',
+            maksud: 'Keputusan penempatan kerja dari perusahaan memakai ことになりました.'
           }
         ]
       },
       {
         id: 'bp-n4-7',
         level: 'N4',
-        bab: 'N4 • Bab 7 (Pasif, Kausatif, Transitif & Keigo)',
-        pattern: '受身形(～られる) / 使役形(～させる) / 使役受身 / 尊敬語・謙譲語',
-        meaningShort: 'Kalimat pasif, kausatif, kausatif-pasif, serta bahasa hormat & merendah dasar',
+        bab: 'N4 • Bab 4 (Persiapan & Penyesalan)',
+        pattern: '～ておきます',
+        meaningShort: 'Melakukan persiapan lebih awal sebelum acara dimulai',
         formula:
-          '• Pasif: Vない (hapus ない) + れる / られる  (Kel. I: 書かない→書かれる)\n' +
-          '• Kausatif: Vない (hapus ない) + せる / させる  (Kel. I: 飲まない→飲ませる)\n' +
-          '• Kausatif-Pasif: Vさせられる (Kel. II/III) / Kel. I させる→させられる (Kel. I tertentu: 飲まされる)\n' +
-          '• Keigo: 尊敬語 (お～になる / いらっしゃる / おっしゃる) • 謙譲語 (お～する / 参る / いただく)',
+          '• Kata Kerja Bentuk-て (Vて) + おきます',
         descId:
-          '• 受身形 (Pasif): menyatakan subjek dikenai tindakan atau mengalami hal yang merugikan (迷惑の受身).\n' +
-          '• 使役形 (Kausatif): menyuruh atau mengizinkan orang lain melakukan sesuatu.\n' +
-          '• 尊敬語 dipakai untuk meninggikan lawan bicara/atasan; 謙譲語 dipakai untuk merendahkan diri sendiri demi menghormati lawan bicara.',
+          'Digunakan saat mengerjakan sesuatu terlebih dahulu agar nanti saat acara berlangsung semuanya sudah siap.',
         descEn:
-          '• Passive (受身形): subject receives an action or experiences an inconvenient situation.\n' +
-          '• Causative (使役形): making or letting someone do something.\n' +
-          '• Honorific (尊敬語) elevates the listener/superior; Humble (謙譲語) lowers one\'s own action out of respect.',
+          'Expresses doing something in advance as preparation for a future event.',
         examples: [
           {
-            jp: '先生[せんせい]に褒[ほ]め[[られました]]。',
-            bunpou: 'られました',
-            id: 'Saya dipuji oleh guru.',
-            maksud: 'Bentuk pasif dari 褒める (褒められる) dalam bentuk lampau sopan.'
+            jp: '授業[じゅぎょう]の前[まえ]に、教科書[きょうかしょ]を読[よ]ん[[でおきます]]。',
+            bunpou: 'Vておきます',
+            id: 'Sebelum pelajaran dimulai, saya membaca buku pelajaran terlebih dahulu.',
+            maksud: '読んで + おきます sebagai persiapan sebelum kelas.'
           },
           {
-            jp: '先生[せんせい]はもうお帰[かえ]り[[になりました]]。',
-            bunpou: 'お〜になりました',
-            id: 'Guru sudah pulang.',
-            maksud: 'Pola 尊敬語 (お + Vます stem + になる) untuk menghormati tindakan guru.'
+            jp: 'パーティーの前[まえ]に、飲[の]み物[もの]を買[か][[っておきます]]。',
+            bunpou: 'Vておきます',
+            id: 'Sebelum pesta, saya beli minuman lebih dulu.',
+            maksud: 'Persiapan minuman sebelum pesta dimulai.'
           }
         ]
       },
       {
-        id: 'bp-n3-1',
-        level: 'N3',
-        bab: 'N3 • Bab 1 (Waktu & Batas)',
-        pattern: '～うちに',
-        meaningShort: 'Selagi keadaan masih berlangsung sebelum berubah',
+        id: 'bp-n4-8',
+        level: 'N4',
+        bab: 'N4 • Bab 4 (Persiapan & Penyesalan)',
+        pattern: '～てしまいます',
+        meaningShort: 'Selesai tuntas seluruhnya atau rasa menyesal / tidak sengaja',
         formula:
-          '• Kata Kerja Bentuk-ている (Vている) / Bentuk-ない (Vない) + うちに\n' +
-          '• Kata Sifat-い + うちに\n' +
-          '• Kata Sifat-な + な + うちに\n' +
-          '• Kata Benda + の + うちに',
+          '• Kata Kerja Bentuk-て (Vて) + しまいます / しまいました',
         descId:
-          'Digunakan untuk melakukan sesuatu selagi kondisi atau situasi awal masih ada sebelum berubah.\n' +
-          '• Bila bertemu Kata Sifat-な, wajib memakai な.\n' +
-          '• Bila bertemu Kata Benda, wajib memakai の.',
+          'Memiliki dua arti: 1) menyelesaikan sesuatu sampai tuntas habis, 2) mengungkapkan penyesalan karena kesalahan atau kelalaian.',
         descEn:
-          'Used to do something while a current condition or situation remains before changing.\n' +
-          '• na-Adjectives take な before うちに.\n' +
-          '• Nouns take の before うちに.',
+          'Expresses completing an action thoroughly or regretting an accidental mistake.',
         examples: [
           {
-            jp: '忘[わす]れない[[うちに]]、メモを[[取[と]っておきます]]。',
-            bunpou: '忘れないうちに',
-            id: 'Selagi belum lupa, saya catat dulu.',
-            maksud: 'Vない (忘れない) + うちに dipakai sebelum ingatan tersebut hilang.'
+            jp: 'うっかり財布[さいふ]を忘[わす]れ[[てしまいました]]。',
+            bunpou: 'Vてしまいました',
+            id: 'Saya tidak sengaja kelupaan dompet.',
+            maksud: '忘れて + しまいました menunjukkan rasa menyesal karena kelupaan.'
           },
           {
-            jp: '若[わか]い[[うちに]]、たくさん経験[けいけん]したいです。',
-            bunpou: '若いうちに',
-            id: 'Selagi masih muda, saya ingin banyak mendapat pengalaman.',
-            maksud: 'Kata Sifat-い (若い) langsung bertemu うちに.'
+            jp: 'この本[ほん]はもう全部[ぜんぶ]読[よ]ん[[でしまいました]]。',
+            bunpou: 'Vてしまいました',
+            id: 'Buku ini sudah selesai saya baca seluruhnya.',
+            maksud: 'Menyatakan penyelesaian tuntas seluruh isi buku.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n4-9',
+        level: 'N4',
+        bab: 'N4 • Bab 5 (Pengandaian & Kontras)',
+        pattern: '～たら',
+        meaningShort: 'Pengandaian serbaguna ("Kalau ..." atau "Setelah selesai ...")',
+        formula:
+          '• Vた + ら  |  Aい(hapus い) + かったら  |  Aな / N + だったら',
+        descId:
+          'Ubah kata kerja ke Bentuk-た lalu tambahkan ら. Bisa berarti syarat pengandaian ("kalau hujan...") maupun urutan kejadian setelah selesai ("setelah sampai di rumah...").',
+        descEn:
+          'Attach ら to the past plain form. Means "if" or "when/after".',
+        examples: [
+          {
+            jp: '家[いえ]に帰[かえ]っ[[たら]]、すぐ手[て]を洗[あら]います。',
+            bunpou: '～たら',
+            id: 'Setelah sampai di rumah, saya langsung mencuci tangan.',
+            maksud: '帰った diubah menjadi 帰ったら untuk urutan setelah pulang.'
+          },
+          {
+            jp: '時間[じかん]があっ[[たら]]、映画[えいが]を見[み]に行[い]きます。',
+            bunpou: '～たら',
+            id: 'Kalau ada waktu, saya akan pergi menonton film.',
+            maksud: 'あった + ら menyatakan syarat jika memiliki waktu.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n4-10',
+        level: 'N4',
+        bab: 'N4 • Bab 5 (Pengandaian & Kontras)',
+        pattern: '～のに',
+        meaningShort: 'Kontras yang mengandung rasa kecewa atau heran ("Padahal ...")',
+        formula:
+          '• V普通形 + のに\n' +
+          '• Aい + のに  |  Aな + なのに  |  N + なのに',
+        descId:
+          'Digunakan ketika kenyataan yang terjadi berlawanan dengan harapan dan menimbulkan rasa kecewa, kesal, atau heran.',
+        descEn:
+          'Means "even though / despite", carrying a nuance of surprise or disappointment.',
+        examples: [
+          {
+            jp: '一生懸命[いっしょうけんめい]勉強[べんきょう]し[[たのに]]、テストは難[むずか]しかったです。',
+            bunpou: '～のに',
+            id: 'Padahal sudah belajar sungguh-sungguh, tesnya tetap sulit.',
+            maksud: 'した + のに mengekspresikan rasa kecewa yang kontras dengan usaha.'
+          },
+          {
+            jp: '日曜日[にちようび][[なのに]]、仕事[しごと]をしなければなりません。',
+            bunpou: 'N + なのに',
+            id: 'Padahal hari Minggu, saya tetap harus bekerja.',
+            maksud: 'Kata Benda 日曜日 memakai な sebelum のに.'
+          }
+        ]
+      },
+
+      // === N3 ===
+      {
+        id: 'bp-n3-1',
+        level: 'N3',
+        bab: 'N3 • Bab 1 (Waktu & Batas Kegiatan)',
+        pattern: '～うちに',
+        meaningShort: 'Melakukan sesuatu selagi kondisi sekarang belum berubah ("Selagi ...")',
+        formula:
+          '• V辞書形 / Vている / Vない + うちに\n' +
+          '• Aい + うちに  |  Aな + なうちに  |  N + のうちに',
+        descId:
+          'Manfaatkan keadaan sekarang sebelum berubah menjadi terlambat (contoh: selagi masih hangat, selagi masih berada di Jepang, selagi belum lupa).',
+        descEn:
+          'Do something while a current state lasts before it changes ("while / before").',
+        examples: [
+          {
+            jp: '日本[にほん]にいる[[うちに]]、たくさん旅行[りょこう]したいです。',
+            bunpou: '～うちに',
+            id: 'Selagi masih berada di Jepang, saya ingin banyak berwisata.',
+            maksud: 'Memanfaatkan kondisi berada di Jepang sebelum pulang ke negara asal.'
+          },
+          {
+            jp: '忘[わす]れない[[うちに]]、メモしてください。',
+            bunpou: 'Vない + うちに',
+            id: 'Selagi belum lupa, silakan dicatat.',
+            maksud: 'Vない (忘れない) + うちに dipakai sebelum ingatan hilang.'
           }
         ]
       },
       {
         id: 'bp-n3-2',
         level: 'N3',
-        bab: 'N3 • Bab 2 (Sebab & Akibat)',
-        pattern: '～おかげで vs ～せいで',
-        meaningShort: 'Berkat... (hasil positif) vs Gara-gara... (hasil negatif)',
+        bab: 'N3 • Bab 1 (Waktu & Batas Kegiatan)',
+        pattern: '～間 vs ～間に',
+        meaningShort: 'Terus sepanjang durasi (間) vs Sekali kejadian di sela waktu (間に)',
         formula:
-          '• Kata Kerja Bentuk Biasa / Kata Sifat-い + おかげで / せいで\n' +
-          '• Kata Sifat-な + な + おかげで / せいで\n' +
-          '• Kata Benda + の + おかげで / せいで',
+          '• Vている / Aい / Aな+な / N+の + 間  (Aksi utama terus berlangsung sepanjang waktu)\n' +
+          '• Vている / Aい / Aな+な / N+の + 間に  (Satu kejadian selesai di tengah durasi)',
         descId:
-          'Keduanya menyatakan penyebab suatu hasil, tetapi nuansanya bertolak belakang:\n' +
-          '• ～おかげで: Hasilnya baik/positif disertai rasa terima kasih ("berkat...").\n' +
-          '• ～せいで: Hasilnya buruk/negatif disertai nada menyalahkan ("gara-gara...").',
+          '• ～間 (あいだ): kegiatan kedua berlangsung TERUS sepanjang waktu A.\n' +
+          '• ～間に (あいだに): ada satu kejadian singkat yang terjadi di sela-sela waktu A berlangsung.',
         descEn:
-          'Both express cause and result, but with opposite emotional nuances:\n' +
-          '• ～おかげで: Positive outcome with gratitude ("thanks to...").\n' +
-          '• ～せいで: Negative outcome with blame ("because of...").',
+          '• ～間: second action continues throughout the entire duration of A.\n' +
+          '• ～間に: a single action happens at some point while A is ongoing.',
         examples: [
           {
-            jp: '先生[せんせい][[のおかげで]]、試験[しけん]に合格[ごうかく]できました。',
-            bunpou: 'のおかげで',
-            id: 'Berkat guru, saya bisa lulus ujian.',
-            maksud: 'Kata Benda 先生 + の + おかげで untuk hasil positif yang disyukuri.'
+            jp: '私[わたし]が寝[ね]ている[[間]]、弟[おとうと]は勉強[べんきょう]していました。',
+            bunpou: '～間',
+            id: 'Selama saya tidur, adik belajar terus.',
+            maksud: '間 dipakai karena adik belajar sepanjang durasi tidur.'
           },
           {
-            jp: '電車[でんしゃ]が遅[おく]れた[[せいで]]、遅刻[ちこく]しました。',
-            bunpou: 'せいで',
-            id: 'Gara-gara kereta terlambat, saya jadi telat.',
-            maksud: 'Bentuk lampau 遅れた + せいで untuk penyebab hasil yang merugikan.'
+            jp: '母[はは]が料理[りょうり]をしている[[間に]]、私[わたし]はスーパーへ行[い]きました。',
+            bunpou: '～間に',
+            id: 'Di sela-sela ibu sedang memasak, saya pergi ke supermarket.',
+            maksud: '間に dipakai untuk satu kejadian yang terjadi di tengah waktu ibu memasak.'
           }
         ]
       },
       {
         id: 'bp-n3-3',
         level: 'N3',
-        bab: 'N3 • Bab 3 (Waktu & Kejadian)',
-        pattern: '～最中に / ～とたんに / ～たびに / ～てからでないと / ～たきり',
-        meaningShort: 'Tepat di tengah, begitu terjadi langsung, setiap kali, harus setelah, & sejak saat itu',
+        bab: 'N3 • Bab 1 (Waktu & Batas Kegiatan)',
+        pattern: '～てからでないと / ～てからでなければ',
+        meaningShort: 'Syarat wajib sebelum melakukan hal berikutnya ("Kalau belum ... tidak bisa ...")',
         formula:
-          '• 最中に: Vている / N + の + 最中に\n' +
-          '• とたんに: Vた + とたんに\n' +
-          '• たびに: V辞書形 / N + の + たびに\n' +
-          '• てからでないと: Vてからでないと、～ない\n' +
-          '• たきり: Vた + きり',
+          '• Kata Kerja Bentuk-て (Vて) + からでないと / からでなければ + Kalimat Negatif',
         descId:
-          '• 最中に: tepat saat sedang berlangsung sesuatu (sering diikuti gangguan/peristiwa lain).\n' +
-          '• とたんに: begitu aksi Vた terjadi, seketika itu juga hal lain muncul di luar dugaan.\n' +
-          '• たびに: setiap kali A terjadi, B selalu menyertainya.\n' +
-          '• てからでないと: syarat mutlak—kalau tidak melakukan A dulu, B tidak bisa dilakukan.\n' +
-          '• たきり: sejak melakukan A terakhir kali, kondisi berlanjut tanpa perubahan.',
+          'Menyatakan bahwa kegiatan B tidak dapat dilakukan kecuali syarat A diselesaikan terlebih dahulu.',
         descEn:
-          '• 最中に: right in the middle of an action/situation.\n' +
-          '• とたんに: the moment Vた happens, something unexpected immediately follows.\n' +
-          '• たびに: whenever A happens, B happens.\n' +
-          '• てからでないと: B cannot be done unless A is done first.\n' +
-          '• たきり: ever since Vた, that state has continued.',
+          'Indicates that B cannot happen unless prerequisite A is completed first.',
         examples: [
           {
-            jp: '電話[でんわ]を切[き]っ[[たとたんに]]、また鳴[な]りました。',
-            bunpou: 'たとたんに',
-            id: 'Begitu menutup telepon, teleponnya berdering lagi.',
-            maksud: '切った + とたんに menggambarkan kejadian yang menyusul seketika itu juga.'
+            jp: '薬[くすり]を飲[の]んで[[からでないと]]、ご飯[はん]を食[た]べてはいけません。',
+            bunpou: '～てからでないと',
+            id: 'Kalau belum minum obat lebih dulu, tidak boleh makan nasi.',
+            maksud: 'Vて (飲んで) + からでないと menyatakan syarat wajib sebelum makan.'
           },
           {
-            jp: 'その映画[えいが]を見[み][[るたびに]]、泣[な]いてしまいます。',
-            bunpou: 'るたびに',
-            id: 'Setiap kali menonton film itu, saya jadi menangis.',
-            maksud: 'V辞書形 (見る) + たびに menunjukkan pengulangan yang konsisten.'
+            jp: '実際[じっさい]に見[み]て[[からでなければ]]、決[き]められません。',
+            bunpou: '～てからでなければ',
+            id: 'Kalau belum melihat secara langsung lebih dulu, saya tidak bisa memutuskan.',
+            maksud: 'Syarat wajib sebelum mengambil keputusan.'
           }
         ]
       },
       {
         id: 'bp-n3-4',
         level: 'N3',
-        bab: 'N3 • Bab 4 (Perubahan & Kecenderungan)',
-        pattern: '～につれて / ～にしたがって / ～ほど / ～とおりに / ～がちだ / ～っぽい',
-        meaningShort: 'Seiring perubahan, semakin... semakin, sesuai petunjuk, cenderung, & terkesan seperti',
+        bab: 'N3 • Bab 2 (Seketika & Sesuai Acuan)',
+        pattern: '～とたん（に）',
+        meaningShort: 'Perubahan mendadak di luar dugaan tepat setelah melakukan A ("Begitu ..., langsung ...")',
         formula:
-          '• につれて / にしたがって: V辞書形 / N + につれて (にしたがって)\n' +
-          '• ほど: V辞書形 / Aい / N + ほど\n' +
-          '• とおりに / どおりに: V辞書形・Vた + とおりに  |  N + どおりに\n' +
-          '• がちだ: Vます (hapus ます) / N + がちだ  |  っぽい: Vます (hapus ます) / Aい (hapus い) / N + っぽい',
+          '• Kata Kerja Bentuk-た (Vた) + とたん（に）',
         descId:
-          '• につれて & にしたがって: perubahan bertahap pada satu hal diikuti perubahan pada hal lain.\n' +
-          '• ほど: menunjukkan tingkatan proporsional ("semakin..., semakin...").\n' +
-          '• とおりに / どおりに: melakukan sesuatu persis sesuai arahan, contoh, atau urutan.\n' +
-          '• がちだ: kecenderungan hal kurang baik; っぽい: terkesan seperti atau mudah bersifat tertentu.',
+          'Begitu tindakan A terjadi, pada detik itu juga muncul perubahan mendadak yang tidak terduga (tidak diikuti kalimat ajakan atau kehendak sendiri).',
         descEn:
-          '• につれて / にしたがって: gradual change in one thing accompanies change in another.\n' +
-          '• ほど: proportional degree ("the more..., the more...").\n' +
-          '• とおりに / どおりに: following instructions, examples, or order exactly.\n' +
-          '• がちだ: tendency toward unfavorable situations; っぽい: seeming like or prone to a trait.',
+          'The instant A happens, an unexpected change occurs immediately.',
         examples: [
           {
-            jp: '季節[きせつ]が変[か]わ[[るにつれて]]、日[ひ]が短[みじか]くなります。',
-            bunpou: 'るにつれて',
-            id: 'Seiring bergantinya musim, siang hari menjadi lebih pendek.',
-            maksud: 'Perubahan musim diikuti perubahan panjangnya waktu siang secara bertahap.'
+            jp: 'ドアを開[あ]けた[[とたん]]、猫[ねこ]が飛[と]び出[だ]してきた。',
+            bunpou: '～とたん',
+            id: 'Begitu pintu dibuka, kucing langsung melompat keluar.',
+            maksud: 'Vた (開けた) + とたん menunjukkan kejadian mendadak di luar dugaan.'
           },
           {
-            jp: '説明書[せつめいしょ][[のとおりに]]操作[そうさ]してください。',
-            bunpou: 'のとおりに',
-            id: 'Silakan operasikan sesuai buku petunjuk.',
-            maksud: 'Kata Benda 説明書 + のとおりに berarti mengikuti petunjuk yang tertulis.'
+            jp: '立[た]ち上[あ]がった[[とたんに]]、めまいがした。',
+            bunpou: '～とたんに',
+            id: 'Begitu berdiri, seketika kepala terasa pusing.',
+            maksud: 'Perubahan kondisi fisik mendadak tepat setelah berdiri.'
           }
         ]
       },
       {
         id: 'bp-n3-5',
         level: 'N3',
-        bab: 'N3 • Bab 5 (Kontras, Pembatasan & Keyakinan)',
-        pattern: '～にもかかわらず / ～くせに / ～一方で / ～反面 / ～に違いない / ～わけがない・わけではない',
-        meaningShort: 'Meskipun formal, padahal kesal, di satu sisi, pasti, mustahil, & bukan berarti',
+        bab: 'N3 • Bab 2 (Seketika & Sesuai Acuan)',
+        pattern: '～とおりに / ～どおりに',
+        meaningShort: 'Melakukan sesuatu persis sama dengan contoh, ucapan, atau jadwal',
         formula:
-          '• にもかかわらず: 普通形 (Aな/N tanpa だ) + にもかかわらず\n' +
-          '• くせに: 普通形 (Aな+な / N+の) + くせに\n' +
-          '• 一方で / 反面: 普通形 (Aな+な / N+の) + 一方で  |  普通形 + 反面\n' +
-          '• に違いない: 普通形 (Aな/N tanpa だ) + に違いない\n' +
-          '• わけがない / わけではない: 普通形 (Aな+な / N+の) + わけがない (わけではない)',
+          '• V辞書形 / Vた + とおりに\n' +
+          '• N + のとおりに  |  N + どおりに',
         descId:
-          '• にもかかわらず: bentuk formal/tertulis dari "meskipun".\n' +
-          '• くせに: bentuk percakapan untuk mengkritik sikap yang bertolak belakang ("padahal...").\n' +
-          '• 一方で / 反面: membandingkan dua sisi atau fakta yang berbeda dalam satu topik.\n' +
-          '• に違いない: keyakinan sangat kuat ("pasti...").\n' +
-          '• わけがない: pasti tidak mungkin; わけではない: bukan berarti begitu.',
+          'Menunjukkan bahwa tindakan dilakukan 100% mengikuti petunjuk, contoh, atau rencana (contoh: 予定どおり = sesuai jadwal).',
         descEn:
-          '• にもかかわらず: formal/written expression for "despite / although".\n' +
-          '• くせに: colloquial criticism of contradictory behavior ("even though").\n' +
-          '• 一方で / 反面: contrasting two sides or aspects.\n' +
-          '• に違いない: strong conviction ("must be / surely").\n' +
-          '• わけがない: cannot possibly be; わけではない: does not necessarily mean.',
+          'Doing something in the exact same way as a model, instruction, or schedule.',
         examples: [
           {
-            jp: '大雨[おおあめ][[にもかかわらず]]、多[おお]くの人[ひと]が集[あつ]まりました。',
-            bunpou: 'にもかかわらず',
-            id: 'Meskipun hujan lebat, banyak orang berkumpul.',
-            maksud: 'Kata Benda 大雨 + にもかかわらず menyatakan kontras dalam gaya bahasa formal.'
+            jp: '先生[せんせい]が言[い]った[[とおりに]]やってください。',
+            bunpou: '～とおりに',
+            id: 'Silakan kerjakan persis seperti yang dikatakan guru.',
+            maksud: 'Vた (言った) + とおりに menekankan kesesuaian dengan ucapan guru.'
           },
           {
-            jp: '彼[かれ]は知[し]っ[[ているくせに]]、知[し]らないふりをしています。',
-            bunpou: 'ているくせに',
-            id: 'Padahal dia tahu, dia berpura-pura tidak tahu.',
-            maksud: 'Bentuk-ている + くせに mengungkapkan nada menyindir/kesal.'
+            jp: '計画[けいかく][[どおりに]]旅行[りょこう]が進[すす]んでいます。',
+            bunpou: 'N + どおりに',
+            id: 'Perjalanan berjalan persis sesuai rencana.',
+            maksud: 'Kata Benda 計画 langsung disambung dengan どおりに.'
           }
         ]
       },
       {
         id: 'bp-n3-6',
         level: 'N3',
-        bab: 'N3 • Bab 6 (Partikel Majemuk & Bentuk Verba)',
-        pattern: '～について / ～に関して / ～に対して / ～にとって / ～として / ～かける / ～きる / ～合う',
-        meaningShort: 'Tentang, berkaitan dengan, terhadap, bagi, sebagai, setengah jalan, tuntas, & saling',
+        bab: 'N3 • Bab 3 (Sekalian & Perbandingan Bertingkat)',
+        pattern: '～ついでに',
+        meaningShort: 'Mengerjakan kegiatan tambahan sambil melakukan kegiatan utama ("Sekalian / Mumpung ...")',
         formula:
-          '• N + について / に関して / に対して / にとって / として\n' +
-          '• Vます (hapus ます) + かける / きる / 合う  (atau Vかけの + N)',
+          '• V辞書形 / Vた + ついでに\n' +
+          '• Kata Benda + の + ついでに',
         descId:
-          '• について / に関して: mengenai topik tertentu (に関して lebih formal/resmi).\n' +
-          '• に対して: sikap/tindakan terhadap seseorang atau perbandingan kontras.\n' +
-          '• にとって: sudut pandang atau nilai bagi pihak tertentu ("bagi saya...").\n' +
-          '• として: peran, fungsi, atau kedudukan ("sebagai...").\n' +
-          '• ～かける: baru setengah jalan; ～きる: sampai habis/tuntas; ～合う: saling melakukan.',
+          'Saat sudah berencana melakukan kegiatan utama A, sekalian mengerjakan urusan kecil B di arah atau waktu yang sama.',
         descEn:
-          '• について / に関して: about/concerning a topic (に関して is more formal).\n' +
-          '• に対して: attitude toward someone or contrast.\n' +
-          '• にとって: from the viewpoint/value of someone ("for me...").\n' +
-          '• として: role, capacity, or status ("as...").\n' +
-          '• ～かける: half-done; ～きる: completely through; ～合う: mutual/each other.',
+          'Taking advantage of a main occasion to do a secondary task at the same time.',
         examples: [
           {
-            jp: '私[わたし][[にとって]]、家族[かぞく]が一番[いちばん]大切[たいせつ]です。',
-            bunpou: 'にとって',
-            id: 'Bagi saya, keluarga adalah yang paling penting.',
-            maksud: 'Kata Benda 私 + にとって menunjukkan sudut pandang pembicara.'
+            jp: 'スーパーへ行[い]く[[ついでに]]、牛乳[ぎゅうにゅう]を買[か]います。',
+            bunpou: '～ついでに',
+            id: 'Sekalian pergi ke supermarket, saya membeli susu.',
+            maksud: 'V辞書形 (行く) + ついでに menambahkan belanja susu saat ke supermarket.'
           },
           {
-            jp: 'みんなと助[たす]け[[合[あ]って]]、仕事[しごと]を終[お]わらせました。',
-            bunpou: 'け合って',
-            id: 'Saling membantu dengan semua orang, pekerjaan pun selesai.',
-            maksud: '助けます dihapus ます (助け) + 合う (saling membantu).'
+            jp: '散歩[さんぽ][[のついでに]]、郵便局[ゆうびんきょく]で手紙[てがみ]を出[だ]しました。',
+            bunpou: 'N + のついでに',
+            id: 'Sekalian jalan-jalan, saya mengeposkan surat di kantor pos.',
+            maksud: 'Kata Benda 散歩 + のついでに.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n3-7',
+        level: 'N3',
+        bab: 'N3 • Bab 3 (Sekalian & Perbandingan Bertingkat)',
+        pattern: '（～ば）～ほど',
+        meaningShort: 'Hubungan perubahan berbanding lurus ("Semakin ..., semakin ...")',
+        formula:
+          '• Vば + V辞書形 + ほど\n' +
+          '• Aい(hapus い)ければ + Aい + ほど  |  Aななら + Aな + なほど',
+        descId:
+          'Menunjukkan bahwa seiring meningkatnya tingkat A, tingkat B juga ikut meningkat secara sebanding.',
+        descEn:
+          'Expresses a proportional relationship ("the more A, the more B").',
+        examples: [
+          {
+            jp: '日本語[にほんご]は勉強[べんきょう]すればする[[ほど]]、楽[たの]しくなります。',
+            bunpou: '～ば～ほど',
+            id: 'Bahasa Jepang semakin dipelajari, semakin menjadi menyenangkan.',
+            maksud: 'Hubungan berbanding lurus memakai ～ば～ほど.'
+          },
+          {
+            jp: '操作[そうさ]は簡単[かんたん]なら簡単[かんたん][[なほど]]いいです。',
+            bunpou: '～なら～なほど',
+            id: 'Cara pengoperasiannya semakin mudah, semakin bagus.',
+            maksud: 'Kata Sifat-な 簡単 memakai なら dan なほど.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n3-8',
+        level: 'N3',
+        bab: 'N3 • Bab 4 (Kontras & Pengganti)',
+        pattern: '～反面 / ～一方で',
+        meaningShort: 'Menunjukkan dua sisi bertolak belakang dalam satu hal yang sama ("Di sisi lain ...")',
+        formula:
+          '• V普通形 + 反面 / 一方（で）\n' +
+          '• Aい + 反面 / 一方（で）  |  Aな + な反面 / な一方（で）',
+        descId:
+          'Dipakai untuk menjelaskan bahwa satu hal memiliki sisi positif sekaligus sisi negatif yang bertolak belakang.',
+        descEn:
+          'Presents two contrasting aspects within the same subject ("on the one hand..., on the other hand...").',
+        examples: [
+          {
+            jp: 'この車[くるま]は便利[べんり]な[[反面[はんめん]]]、値段[ねだん]が高[たか]いです。',
+            bunpou: '～反面',
+            id: 'Mobil ini praktis, tetapi di sisi lain harganya mahal.',
+            maksud: 'Dua sisi (kelebihan & kekurangan) dari mobil yang sama memakai 反面.'
+          },
+          {
+            jp: 'インターネットは便利[べんり]な[[一方で]]、危険[きけん]もあります。',
+            bunpou: '～一方で',
+            id: 'Internet praktis, namun di sisi lain juga ada bahayanya.',
+            maksud: 'Menyandingkan manfaat dan risiko dari internet.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n3-9',
+        level: 'N3',
+        bab: 'N3 • Bab 5 (Sebab Baik vs Sebab Buruk)',
+        pattern: '～おかげで',
+        meaningShort: 'Menyatakan penyebab hasil positif disertai rasa syukur ("Berkat ...")',
+        formula:
+          '• V普通形 + おかげで\n' +
+          '• Aい + おかげで  |  Aな + なおかげで  |  N + のおかげで',
+        descId:
+          'Digunakan khusus ketika hasil yang terjadi bersifat positif/menguntungkan dan pembicara merasa berterima kasih atau bersyukur.',
+        descEn:
+          'Used for positive outcomes ("thanks to ~") with a sense of gratitude.',
+        examples: [
+          {
+            jp: '先生[せんせい][[のおかげで]]、試験[しけん]に合格[ごうかく]できました。',
+            bunpou: 'N + のおかげで',
+            id: 'Berkat guru, saya berhasil lulus ujian.',
+            maksud: 'Hasil baik (lulus ujian) memakai Kata Benda 先生 + のおかげで.'
+          },
+          {
+            jp: '毎日[まいにち]練習[れんしゅう]した[[おかげで]]、上手[じょうず]になりました。',
+            bunpou: 'Vた + おかげで',
+            id: 'Berkat berlatih setiap hari, saya menjadi mahir.',
+            maksud: 'Vた (練習した) + おかげで.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n3-10',
+        level: 'N3',
+        bab: 'N3 • Bab 5 (Sebab Baik vs Sebab Buruk)',
+        pattern: '～せいで',
+        meaningShort: 'Menyatakan penyebab hasil buruk / merugikan ("Gara-gara ...")',
+        formula:
+          '• V普通形 + せいで\n' +
+          '• Aい + せいで  |  Aな + なせいで  |  N + のせいで',
+        descId:
+          'Kebalikan dari おかげで, pola ini digunakan khusus untuk menyalahkan penyebab dari kejadian yang merugikan atau mengecewakan.',
+        descEn:
+          'Used for negative or undesirable outcomes ("because of / due to ~" with blame).',
+        examples: [
+          {
+            jp: '電車[でんしゃ]が遅[おく]れた[[せいで]]、会議[かいぎ]に遅刻[ちこく]しました。',
+            bunpou: 'Vた + せいで',
+            id: 'Gara-gara kereta terlambat, saya telat masuk rapat.',
+            maksud: 'Hasil merugikan (telat rapat) memakai Vた + せいで.'
+          },
+          {
+            jp: '台風[たいふう][[のせいで]]、飛行機[ひこうき]が飛[と]びませんでした。',
+            bunpou: 'N + のせいで',
+            id: 'Gara-gara angin topan, pesawat tidak terbang.',
+            maksud: 'Kata Benda 台風 + のせいで.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n3-11',
+        level: 'N3',
+        bab: 'N3 • Bab 6 (Kewajiban Moral & Kebiasaan)',
+        pattern: '～べきだ / ～べきではない',
+        meaningShort: 'Menyatakan kewajiban moral atau tanggung jawab ("Seharusnya / Tidak seharusnya ...")',
+        formula:
+          '• V辞書形 + べきだ / べきではない  (Pengecualian: する → すべき / するべき)',
+        descId:
+          'Menyatakan penilaian moral atau etika sosial tentang apa yang sepantasnya dilakukan atau dihindari oleh seseorang.',
+        descEn:
+          'Expresses moral duty or social responsibility ("ought to / should not").',
+        examples: [
+          {
+            jp: '人[ひと]の秘密[ひみつ]を他[ほか]の人[ひと]に話[はな]す[[べきではありません]]。',
+            bunpou: '～べきではありません',
+            id: 'Tidak seharusnya menceritakan rahasia orang lain kepada orang lain.',
+            maksud: 'Penilaian moral bahwa tindakan itu tidak pantas memakai べきではありません.'
+          },
+          {
+            jp: '約束[やくそく]は必[かなら]ず守[まも]る[[べきだ]]と思[おも]います。',
+            bunpou: '～べきだ',
+            id: 'Menurut saya janji seharusnya selalu ditepati.',
+            maksud: 'V辞書形 (守る) + べきだ menyatakan kewajiban moral.'
+          }
+        ]
+      },
+      {
+        id: 'bp-n3-12',
+        level: 'N3',
+        bab: 'N3 • Bab 7 (Bahasa Hormat Sonkeigo)',
+        pattern: '尊敬語 (Sonkeigo): お～になります / Kosakata Khusus',
+        meaningShort: 'Meninggikan tindakan atasan, guru, tamu, atau pelanggan',
+        formula:
+          '• Rumus Umum: お + Vます(hapus ます) + になります\n' +
+          '• Khusus: 来ます・います→いらっしゃいます / 見ます→ご覧になります / 食べます・飲みます→召し上がります / 言います→おっしゃいます',
+        descId:
+          'Digunakan khusus untuk meninggikan tindakan orang yang dihormati (atasan, guru, tamu)—JANGAN dipakai untuk diri sendiri.',
+        descEn:
+          'Used to elevate the actions of respected people (bosses, teachers, guests)—never for oneself.',
+        examples: [
+          {
+            jp: '社長[しゃちょう]は会議[かいぎ]の前[まえ]に、報告書[ほうこくしょ]を[[お読[よ]みになります]]。',
+            bunpou: 'お～になります',
+            id: 'Direktur membaca laporan sebelum rapat dimulai.',
+            maksud: 'Subjek 社長 ditinggikan dengan pola お + 読み + になります.'
+          },
+          {
+            jp: 'こちらのお菓子[かし]を、もう[[召[め]し上[あ]がりましたか]]。',
+            bunpou: '召し上がります',
+            id: 'Apakah Anda sudah mencicipi kue ini?',
+            maksud: 'Bentuk hormat dari 食べます adalah 召し上がります.'
           }
         ]
       }
     ];
 
-    // Data Latihan Soal JLPT N5 - N3
+    // Data Latihan Soal JLPT N5 - N3 (24 Soal Lengkap TANPA FURIGANA seperti ujian JLPT asli)
     const defaultSoalData = [
+      // === N5 ===
       {
         id: 'q-n5-1',
         level: 'N5',
         section: '文法',
-        prompt: '毎日[まいにち]＿＿＿で日本語[にほんご]を勉強[べんきょう]します。',
-        options: ['テレビ', 'テレビに', 'テレビを', 'テレビへ'],
+        prompt: '毎日バス＿＿＿学校へ行きます。',
+        options: ['を', 'に', 'で', 'へ'],
         answer: 2,
-        explanationId: 'テレビを勉強します kurang tepat secara alami—dalam konteks ini partikel を menandai objek langsung (例: 本を読む). Pilihan paling tepat untuk "belajar melalui/dengan TV" adalah テレビで.',
-        explanationEn: 'で marks the means/medium used to carry out an action ("study Japanese via TV").'
+        explanationId: 'Partikel で digunakan untuk menyatakan alat transportasi yang dipakai (バスで = naik bus).',
+        explanationEn: 'で marks the means of transportation used (by bus).'
       },
       {
         id: 'q-n5-2',
         level: 'N5',
         section: '語彙',
-        prompt: '「登山[とざん]」の読[よ]み方[かた]はどれですか。',
+        prompt: '来月、ふじ山へ「登山」します。',
         options: ['とうざん', 'とざん', 'のぼりやま', 'やまのぼり'],
         answer: 1,
-        explanationId: '登山 dibaca とざん (tozan), artinya mendaki gunung.',
+        explanationId: '登山 dibaca とざん (tozan), yang berarti mendaki gunung.',
         explanationEn: '登山 is read とざん (tozan), meaning mountain climbing.'
       },
+      {
+        id: 'q-n5-3',
+        level: 'N5',
+        section: '文法',
+        prompt: '部屋の中に猫が＿＿＿。',
+        options: ['あります', 'います', 'します', 'なります'],
+        answer: 1,
+        explanationId: '猫 (kucing) adalah makhluk hidup, sehingga kata kerja keberadaannya wajib memakai います.',
+        explanationEn: 'Since 猫 (cat) is a living creature, います is used.'
+      },
+      {
+        id: 'q-n5-4',
+        level: 'N5',
+        section: '並べ替え',
+        prompt: '日曜日に＿＿＿ ★ ＿＿＿ ＿＿＿ ＿＿＿ へ行きました。',
+        options: ['友達と', '映画を', '見てから', 'カフェ'],
+        answer: 2,
+        explanationId: 'Urutan kalimat yang tepat: 日曜日に友達と映画を見てから、カフェへ行きました (Pada hari Minggu, setelah menonton film bersama teman, pergi ke kafe).',
+        explanationEn: 'Correct order: 日曜日に友達と映画を見てから、カフェへ行きました.'
+      },
+      {
+        id: 'q-n5-5',
+        level: 'N5',
+        section: '語彙',
+        prompt: '「銀行」でお金をおろします。「銀行」の読み方はどれですか。',
+        options: ['ぎんこう', 'きんこう', 'ぎんごう', 'きんごう'],
+        answer: 0,
+        explanationId: '銀行 dibaca ぎんこう (ginkō), artinya bank.',
+        explanationEn: '銀行 is read ぎんこう (ginkō), meaning bank.'
+      },
+      {
+        id: 'q-n5-6',
+        level: 'N5',
+        section: '文法',
+        prompt: '公園に＿＿＿花がたくさん咲いています。',
+        options: ['きれいな', 'きれいの', 'きれいだ', 'きれいく'],
+        answer: 0,
+        explanationId: 'きれい adalah Kata Sifat-な (bukan Kata Sifat-い), sehingga saat bertemu Kata Benda 花 wajib memakai な.',
+        explanationEn: 'きれい is a na-adjective, so it takes な before the noun 花.'
+      },
+      {
+        id: 'q-n5-7',
+        level: 'N5',
+        section: '文法',
+        prompt: '日本へ＿＿＿ことがありますか。',
+        options: ['行く', '行って', '行った', '行き'],
+        answer: 2,
+        explanationId: 'Pola pengalaman masa lalu ("pernah...") memakai Bentuk-た + ことがあります (行ったことがあります).',
+        explanationEn: 'Past experience uses V-ta + ことがあります.'
+      },
+      {
+        id: 'q-n5-8',
+        level: 'N5',
+        section: '並べ替え',
+        prompt: 'これは＿＿＿ ＿＿＿ ★ ＿＿＿ 本です。',
+        options: ['私が', '買った', '昨日', '本屋で'],
+        answer: 3,
+        explanationId: 'Urutan tepat: これは私が昨日本屋で買った本です (Ini adalah buku yang kemarin saya beli di toko buku).',
+        explanationEn: 'Correct order: これは私が昨日本屋で買った本です.'
+      },
+
+      // === N4 ===
       {
         id: 'q-n4-1',
         level: 'N4',
         section: '文法',
-        prompt: '毎日[まいにち]練習[れんしゅう]して、漢字[かんじ]が読[よ]める＿＿＿なりました。',
+        prompt: '毎日練習して、漢字が読める＿＿＿なりました。',
         options: ['ように', 'ことに', 'そうに', 'ために'],
         answer: 0,
         explanationId: 'V可能形 (読める) + ようになります menyatakan perubahan kemampuan dari tidak bisa menjadi bisa.',
@@ -3469,18 +3873,80 @@
       {
         id: 'q-n4-2',
         level: 'N4',
+        section: '語彙',
+        prompt: '先生の「説明」はとてもわかりやすかったです。',
+        options: ['せつめい', 'せつみょう', 'せちめい', 'じつめい'],
+        answer: 0,
+        explanationId: '説明 dibaca せつめい (setsumei), artinya penjelasan.',
+        explanationEn: '説明 is read せつめい (setsumei), meaning explanation.'
+      },
+      {
+        id: 'q-n4-3',
+        level: 'N4',
+        section: '文法',
+        prompt: '空が暗いので、もうすぐ雨が降り＿＿＿です。',
+        options: ['そう', 'よう', 'らしい', 'はず'],
+        answer: 0,
+        explanationId: 'Vます stem (降り) + そうです menyatakan dugaan visual berdasarkan keadaan langit yang gelap ("kelihatannya akan hujan").',
+        explanationEn: 'Vます stem + そうです expresses visual appearance ("looks like it will rain").'
+      },
+      {
+        id: 'q-n4-4',
+        level: 'N4',
         section: '並べ替え',
-        prompt: '旅行[りょこう]の＿＿＿ ★ ＿＿＿ ＿＿＿ ＿＿＿ を予約[よやく]しました。',
-        options: ['前[まえ]に', 'ホテル', '行[い]く', '新幹線[しんかんせん]と'],
+        prompt: '旅行の＿＿＿ ★ ＿＿＿ ＿＿＿ ＿＿＿ を予約しました。',
+        options: ['前に', 'ホテル', '行く', '新幹線と'],
         answer: 2,
         explanationId: 'Susunan alami: 旅行に行く前に、新幹線とホテルを予約しました (Sebelum pergi wisata, memesan shinkansen dan hotel).',
         explanationEn: 'Natural order: 旅行に行く前に、新幹線とホテルを予約しました.'
       },
       {
+        id: 'q-n4-5',
+        level: 'N4',
+        section: '語彙',
+        prompt: '駅の「交差点」を右へ曲がってください。',
+        options: ['こうさてん', 'こうざてん', 'きょうさてん', 'こうさてい'],
+        answer: 0,
+        explanationId: '交差点 dibaca こうさてん (kōsaten), yang berarti perempatan jalan.',
+        explanationEn: '交差点 is read こうさてん (kōsaten), meaning intersection.'
+      },
+      {
+        id: 'q-n4-6',
+        level: 'N4',
+        section: '文法',
+        prompt: '一生懸命勉強した＿＿＿、テストに合格できませんでした。',
+        options: ['のに', 'ので', 'ために', 'ように'],
+        answer: 0,
+        explanationId: 'のに berarti "padahal", menunjukkan hasil yang berlawanan dengan usaha dan mengandung rasa kecewa.',
+        explanationEn: 'のに means "even though / despite", expressing disappointment.'
+      },
+      {
+        id: 'q-n4-7',
+        level: 'N4',
+        section: '文法',
+        prompt: 'お客さんが来る前に、部屋を掃除して＿＿＿。',
+        options: ['おきます', 'あります', 'しまいます', 'みます'],
+        answer: 0,
+        explanationId: 'Vて + おきます menyatakan tindakan persiapan yang dilakukan lebih awal sebelum tamu datang.',
+        explanationEn: 'Vて + おきます expresses doing something in advance as preparation.'
+      },
+      {
+        id: 'q-n4-8',
+        level: 'N4',
+        section: '並べ替え',
+        prompt: '健康＿＿＿ ＿＿＿ ★ ＿＿＿ 歩いています。',
+        options: ['ために', 'の', '毎日', '一時間'],
+        answer: 2,
+        explanationId: 'Susunan tepat: 健康のために毎日一時間歩いています (Demi kesehatan, setiap hari saya berjalan kaki satu jam).',
+        explanationEn: 'Correct order: 健康のために毎日一時間歩いています.'
+      },
+
+      // === N3 ===
+      {
         id: 'q-n3-1',
         level: 'N3',
         section: '文法',
-        prompt: '忘[わす]れない＿＿＿、早[はや]くメモしてください。',
+        prompt: '忘れない＿＿＿、早くメモしてください。',
         options: ['うちに', 'たびに', 'おかげで', 'せいで'],
         answer: 0,
         explanationId: 'Vない (忘れない) + うちに berarti "selagi belum lupa / sebelum lupa".',
@@ -3490,124 +3956,164 @@
         id: 'q-n3-2',
         level: 'N3',
         section: '語彙',
-        prompt: '駅[えき]の近[ちか]くに広[ひろ]い「駐車場[ちゅうしゃじょう]」があります。',
+        prompt: '駅の近くに広い「駐車場」があります。',
         options: ['ちゅうしゃじょう', 'じゅうしゃじょう', 'ちゅうしゃば', 'とまりば'],
         answer: 0,
         explanationId: '駐車場 dibaca ちゅうしゃじょう (chūshajō), artinya tempat parkir.',
         explanationEn: '駐車場 is read ちゅうしゃじょう (chūshajō), meaning parking lot.'
       },
       {
-        id: 'q-n5-3',
-        level: 'N5',
-        section: '文法',
-        prompt: '昨日[きのう]は図書館[としょかん]へ行[い]きませんでした。＿＿＿、家[いえ]で勉強[べんきょう]しました。',
-        options: ['ですから', 'そして', 'それに', 'でも'],
-        answer: 0,
-        explanationId: 'ですから digunakan untuk menyatakan akibat/kesimpulan ("karena itu / maka dari itu") setelah kalimat sebelumnya.',
-        explanationEn: 'ですから introduces a result/conclusion ("therefore / so") following the previous statement.'
-      },
-      {
-        id: 'q-n5-4',
-        level: 'N5',
-        section: '並べ替え',
-        prompt: '日曜日[にちようび]に＿＿＿ ★ ＿＿＿ ＿＿＿ ＿＿＿ へ行[い]きました。',
-        options: ['友達[ともだち]と', '映画[えいが]を', '見[み]てから', 'カフェ'],
-        answer: 2,
-        explanationId: 'Susunan alami: 日曜日に友達と映画を見てから、カフェへ行きました (Pada hari Minggu, setelah menonton film bersama teman, pergi ke kafe).',
-        explanationEn: 'Natural order: 日曜日に友達と映画を見てから、カフェへ行きました.'
-      },
-      {
-        id: 'q-n4-3',
-        level: 'N4',
-        section: '文法',
-        prompt: 'この料理[りょうり]は辛[から]そう＿＿＿、食[た]べてみないとわかりません。',
-        options: ['ですが', 'ですので', 'でしたら', 'ですから'],
-        answer: 0,
-        explanationId: '辛そう (kelihatannya pedas) dihubungkan dengan ですが untuk menyatakan kontras ("kelihatannya pedas, tetapi...").',
-        explanationEn: '辛そう + ですが expresses contrast ("it looks spicy, but...").'
-      },
-      {
-        id: 'q-n4-4',
-        level: 'N4',
-        section: '語彙',
-        prompt: '先生[せんせい]の「説明[せつめい]」はとてもわかりやすかったです。',
-        options: ['せつめい', 'せつみょう', 'せちめい', 'じつめい'],
-        answer: 0,
-        explanationId: '説明 dibaca せつめい (setsumei), artinya penjelasan.',
-        explanationEn: '説明 is read せつめい (setsumei), meaning explanation.'
-      },
-      {
         id: 'q-n3-3',
         level: 'N3',
         section: '文法',
-        prompt: '電車[でんしゃ]が遅[おく]れた＿＿＿、会議[かいぎ]に遅刻[ちこく]してしまいました。',
+        prompt: '電車が遅れた＿＿＿、会議に遅刻してしまいました。',
         options: ['せいで', 'おかげで', 'たびに', 'うちに'],
         answer: 0,
         explanationId: '遅刻してしまいました adalah hasil yang merugikan/negatif, sehingga memakai せいで ("gara-gara...").',
-        explanationEn: 'Being late is a negative outcome, so せいで ("because of / due to") is used.'
+        explanationEn: 'Being late is a negative outcome, so せいで ("because of") is used.'
       },
       {
         id: 'q-n3-4',
         level: 'N3',
         section: '並べ替え',
-        prompt: '日本語[にほんご]は＿＿＿ ★ ＿＿＿ ＿＿＿ ＿＿＿ 上手[じょうず]になります。',
-        options: ['話[はな]す', '毎日[まいにち]', 'ほど', 'たくさん'],
+        prompt: '日本語は＿＿＿ ★ ＿＿＿ ＿＿＿ ＿＿＿ 上手になります。',
+        options: ['話す', '毎日', 'ほど', 'たくさん'],
         answer: 2,
         explanationId: 'Susunan alami: 日本語は毎日たくさん話すほど、上手になります (Bahasa Jepang semakin mahir seiring semakin banyak berbicara setiap hari).',
         explanationEn: 'Natural order: 日本語は毎日たくさん話すほど、上手になります.'
+      },
+      {
+        id: 'q-n3-5',
+        level: 'N3',
+        section: '語彙',
+        prompt: 'この商品は「賞味期限」が切れています。',
+        options: ['しょうみきげん', 'しょうみきかん', 'みみきげん', 'しょうびきげん'],
+        answer: 0,
+        explanationId: '賞味期限 dibaca しょうみきげん (shōmikigen), yang berarti tanggal baik dikonsumsi sebelum (kedaluwarsa).',
+        explanationEn: '賞味期限 is read しょうみきげん (shōmikigen), meaning best-before date.'
+      },
+      {
+        id: 'q-n3-6',
+        level: 'N3',
+        section: '文法',
+        prompt: 'みんなが応援してくれた＿＿＿、試合に優勝できました。',
+        options: ['おかげで', 'せいで', 'くせに', 'わりに'],
+        answer: 0,
+        explanationId: '優勝できました (berhasil juara) adalah hasil baik yang patut disyukuri, sehingga memakai おかげで ("berkat...").',
+        explanationEn: 'Winning the match is a positive result, so おかげで ("thanks to") is used.'
+      },
+      {
+        id: 'q-n3-7',
+        level: 'N3',
+        section: '文法',
+        prompt: '留学生＿＿＿、日本でのアルバイトはいい経験になります。',
+        options: ['にとって', 'に対して', 'について', 'として'],
+        answer: 0,
+        explanationId: 'にとって berarti "bagi / dari sudut pandang..." (Bagi pelajar asing, kerja paruh waktu menjadi pengalaman berharga).',
+        explanationEn: 'にとって means "for / from the standpoint of".'
+      },
+      {
+        id: 'q-n3-8',
+        level: 'N3',
+        section: '並べ替え',
+        prompt: '先生が＿＿＿ ＿＿＿ ★ ＿＿＿ 書いてください。',
+        options: ['言った', '黒板に', 'とおりに', 'ノートに'],
+        answer: 2,
+        explanationId: 'Susunan alami: 先生が黒板に言ったとおりにノートに書いてください (Silakan tulis di buku catatan persis seperti yang dikatakan guru).',
+        explanationEn: 'Natural order: 先生が黒板に言ったとおりにノートに書いてください.'
+      },
+      {
+        id: 'q-n3-9',
+        level: 'N3',
+        section: '文法',
+        prompt: '社長はもう会議室に＿＿＿。',
+        options: ['いらっしゃいます', '参ります', '申します', '拝見します'],
+        answer: 0,
+        explanationId: 'Subjeknya 社長 (direktur/atasan), sehingga memakai bentuk hormat Sonkeigo いらっしゃいます (ada/berada). Pilihan lain adalah Kenjougo (merendah).',
+        explanationEn: 'Since the subject is 社長 (company president), the honorific verb いらっしゃいます is required.'
+      },
+      {
+        id: 'q-n3-10',
+        level: 'N3',
+        section: '文法',
+        prompt: 'ドアを開けた＿＿＿、猫が外へ飛び出してきた。',
+        options: ['とたん', 'うちに', 'おかげで', 'ついでに'],
+        answer: 0,
+        explanationId: 'Vた (開けた) + とたん menyatakan bahwa tepat saat pintu dibuka, detik itu juga kucing melompat keluar secara mendadak.',
+        explanationEn: 'V-ta + とたん expresses an immediate, unexpected event right as the door opened.'
+      },
+      {
+        id: 'q-n3-11',
+        level: 'N3',
+        section: '文法',
+        prompt: '薬を飲んで＿＿＿、ご飯を食べてはいけません。',
+        options: ['からでないと', 'おかげで', 'せいで', 'ばかりに'],
+        answer: 0,
+        explanationId: 'Vて + からでないと menyatakan syarat wajib yang harus dilakukan terlebih dahulu sebelum melakukan tindakan berikutnya.',
+        explanationEn: 'V-te + からでないと indicates a prerequisite action before doing something else.'
+      },
+      {
+        id: 'q-n3-12',
+        level: 'N3',
+        section: '文法',
+        prompt: '人の秘密を他の人に話す＿＿＿。',
+        options: ['べきではありません', 'はずがありません', 'おかげです', 'せいです'],
+        answer: 0,
+        explanationId: '～べきではありません menyatakan penilaian moral bahwa perbuatan tersebut tidak sepantasnya dilakukan.',
+        explanationEn: '～べきではありません expresses moral judgment that one should not do something.'
+      },
+      {
+        id: 'q-n3-13',
+        level: 'N3',
+        section: '文法',
+        prompt: 'スーパーへ行く＿＿＿、郵便局で手紙を出しました。',
+        options: ['ついでに', 'とたんに', 'せいで', 'わりに'],
+        answer: 0,
+        explanationId: 'V辞書形 (行く) + ついでに berarti "sekalian / mumpung pergi ke supermarket, sekalian mengeposkan surat".',
+        explanationEn: 'V-dictionary + ついでに means doing a secondary task while already doing another.'
+      },
+      {
+        id: 'q-n3-14',
+        level: 'N3',
+        section: '文法',
+        prompt: '先生、こちらの書類をもう＿＿＿か。',
+        options: ['ご覧になりました', '拝見しました', 'おっしゃいました', '召し上がりました'],
+        answer: 0,
+        explanationId: 'Menanyakan apakah guru sudah "melihat/memeriksa" dokumen memakai Sonkeigo ご覧になりました (bentuk hormat dari 見ました).',
+        explanationEn: 'Asking if a teacher has seen/checked a document uses the honorific ご覧になりました.'
+      },
+      {
+        id: 'q-n3-15',
+        level: 'N3',
+        section: '並べ替え',
+        prompt: '健康のために、毎日＿＿＿ ＿＿＿ ★ ＿＿＿ しています。',
+        options: ['ように', '歩く', '30分', '以上'],
+        answer: 0,
+        explanationId: 'Susunan tepat: 健康のために、毎日30分以上歩くようにしています (Demi kesehatan, saya berusaha membiasakan diri berjalan kaki lebih dari 30 menit setiap hari).',
+        explanationEn: 'Correct order: 健康のために、毎日30分以上歩くようにしています.'
+      },
+      {
+        id: 'q-n3-16',
+        level: 'N3',
+        section: '文法',
+        prompt: '部屋を出ようと＿＿＿とき、友達から電話がかかってきた。',
+        options: ['した', 'なった', 'いた', 'あった'],
+        answer: 0,
+        explanationId: 'Bentuk ajakan (出よう) + としたとき berarti "tepat ketika hendak keluar kamar".',
+        explanationEn: 'Volitional form + としたとき means "just as I was about to leave the room".'
       }
     ];
-
-    function getKanjiDataKey(item) {
-      return [item.level || '', item.word || item.kanji || '', item.reading || ''].join('\u0000');
-    }
-
-    function mergeKanjiData(savedKanjiList, savedKanjiStatus) {
-      const kanjiList = [...defaultKanjiData];
-      const kanjiStatus = {
-        ...(savedKanjiStatus && typeof savedKanjiStatus === 'object' ? savedKanjiStatus : {})
-      };
-      const defaultByKey = new Map();
-
-      defaultKanjiData.forEach((item) => {
-        const key = getKanjiDataKey(item);
-        if (!defaultByKey.has(key)) defaultByKey.set(key, item);
-      });
-
-      const knownIds = new Set(kanjiList.map((item) => item.id));
-      const knownKeys = new Set(defaultByKey.keys());
-      (Array.isArray(savedKanjiList) ? savedKanjiList : []).forEach((item) => {
-        if (!item || typeof item !== 'object' || typeof item.id !== 'string') return;
-
-        const key = getKanjiDataKey(item);
-        const defaultItem = defaultByKey.get(key);
-        if (defaultItem) {
-          if (kanjiStatus[item.id] && !kanjiStatus[defaultItem.id]) {
-            kanjiStatus[defaultItem.id] = kanjiStatus[item.id];
-          }
-          return;
-        }
-
-        if (knownIds.has(item.id) || knownKeys.has(key)) return;
-        kanjiList.push(item);
-        knownIds.add(item.id);
-        knownKeys.add(key);
-      });
-
-      return { kanjiList, kanjiStatus };
-    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          const kanjiData = mergeKanjiData(parsed.kanjiList, parsed.kanjiStatus);
           return {
             view: parsed.view || 'home',
             level: parsed.level || 'ALL',
-            kanjiList: kanjiData.kanjiList,
-            kanjiStatus: kanjiData.kanjiStatus,
+            kanjiList: Array.isArray(parsed.kanjiList) && parsed.kanjiList.length >= defaultKanjiData.length ? parsed.kanjiList : [...defaultKanjiData],
+            kanjiStatus: parsed.kanjiStatus || {},
             kanjiIndex: 0,
             kanjiMode: 'flashcard',
             quizScore: 0,
@@ -3620,7 +4126,7 @@
           };
         }
       } catch (err) {
-        // fallback ke default jika localStorage tidak tersedia
+        // fallback jika localStorage diblokir
       }
       return {
         view: 'home',
@@ -3641,7 +4147,6 @@
 
     const state = loadState();
     let isCardFlipped = false;
-    let currentQuizQuestion = null;
     let touchStartX = null;
 
     function saveState() {
@@ -3690,12 +4195,12 @@
       document.getElementById('viewSoal').classList.toggle('hidden', viewName !== 'soal');
 
       const titleMap = {
-        home: 'JLPT N5 – N3 Study Hub',
+        home: 'Mudah Belajar Bahasa Jepang',
         kanji: '1. Flashcard & Kuis Kanji',
-        bunpou: '2. Buku Bunpou per Halaman',
+        bunpou: '2. Buku Bunpou per Bab & Slide',
         soal: '3. Latihan Soal JLPT N5 – N3'
       };
-      document.getElementById('topTitle').textContent = titleMap[viewName] || 'JLPT N5 – N3 Study Hub';
+      document.getElementById('topTitle').textContent = titleMap[viewName] || 'Mudah Belajar Bahasa Jepang';
 
       if (viewName === 'kanji') renderKanjiView();
       if (viewName === 'bunpou') renderBunpouSlide();
@@ -3748,7 +4253,6 @@
           !query ||
           item.kanji.toLowerCase().includes(query) ||
           (item.rootKanji && item.rootKanji.toLowerCase().includes(query)) ||
-          item.word.toLowerCase().includes(query) ||
           item.reading.toLowerCase().includes(query) ||
           item.meaning.toLowerCase().includes(query);
         return matchLevel && matchBab && matchQuery;
@@ -3760,7 +4264,7 @@
       if (!select) return;
       const current = select.value;
       const babs = [...new Set(state.kanjiList.filter((k) => state.level === 'ALL' || k.level === state.level).map((k) => k.bab))];
-      select.innerHTML = '<option value="ALL">Semua Bab</option>' + babs.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+      select.innerHTML = '<option value="ALL">Semua Bab (' + babs.length + ' Bab)</option>' + babs.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
       if (babs.includes(current)) select.value = current;
     }
 
@@ -3768,6 +4272,19 @@
       state.kanjiIndex = 0;
       isCardFlipped = false;
       renderKanjiView();
+    }
+
+    function shuffleKanjiDeck() {
+      const arr = [...state.kanjiList];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.kanjiList = arr;
+      state.kanjiIndex = 0;
+      isCardFlipped = false;
+      renderKanjiView();
+      showToast('Urutan kartu Kanji telah diacak.');
     }
 
     function renderKanjiStats() {
@@ -3805,11 +4322,10 @@
       const item = list[state.kanjiIndex];
 
       document.getElementById('kanjiCounter').textContent = `Kartu ${state.kanjiIndex + 1} dari ${list.length}`;
-      document.getElementById('cardLevelBab').textContent = `${item.level} • ${item.bab}`;
+      document.getElementById('cardLevelBab').textContent = item.bab;
+      document.getElementById('cardLevelBabBack').textContent = `${item.bab} • ${item.kanji}`;
       document.getElementById('cardKanjiMain').textContent = item.kanji;
-      document.getElementById('cardWordSub').textContent = item.rootKanji
-        ? `Kanji inti: ${item.rootKanji}`
-        : item.word || item.kanji;
+      document.getElementById('cardWordSub').textContent = item.rootKanji ? `Kanji Inti: ${item.rootKanji}` : '';
       document.getElementById('cardReading').textContent = item.reading;
       document.getElementById('cardMeaningId').textContent = item.meaning;
       document.getElementById('cardMeaningEn').textContent = item.english || '';
@@ -3832,8 +4348,10 @@
       };
       badge.textContent = statusLabels[st] || 'Baru';
 
-      document.getElementById('kanjiFront').classList.toggle('hidden', isCardFlipped);
-      document.getElementById('kanjiBack').classList.toggle('hidden', !isCardFlipped);
+      const flipInner = document.getElementById('kanjiFlipInner');
+      if (flipInner) {
+        flipInner.classList.toggle('is-flipped', isCardFlipped);
+      }
 
       if (state.kanjiMode === 'quiz') {
         renderKanjiQuiz(list);
@@ -3842,8 +4360,10 @@
 
     function flipKanjiCard() {
       isCardFlipped = !isCardFlipped;
-      document.getElementById('kanjiFront').classList.toggle('hidden', isCardFlipped);
-      document.getElementById('kanjiBack').classList.toggle('hidden', !isCardFlipped);
+      const flipInner = document.getElementById('kanjiFlipInner');
+      if (flipInner) {
+        flipInner.classList.toggle('is-flipped', isCardFlipped);
+      }
     }
 
     function prevKanjiCard() {
@@ -3891,7 +4411,6 @@
     function renderKanjiQuiz(list) {
       if (!list.length) return;
       const target = list[Math.floor(Math.random() * list.length)];
-      currentQuizQuestion = target;
 
       document.getElementById('kanjiQuizTarget').textContent = target.kanji;
       document.getElementById('kanjiQuizScore').textContent = `Skor: ${state.quizScore} / ${state.quizTotal}`;
@@ -3941,7 +4460,8 @@
     function handleAddKanjiSubmit(event) {
       event.preventDefault();
       const level = document.getElementById('newKanjiLevel').value;
-      const bab = document.getElementById('newKanjiBab').value.trim() || 'Bab Tambahan';
+      const babRaw = document.getElementById('newKanjiBab').value.trim() || 'Bab Tambahan';
+      const bab = babRaw.startsWith(level) ? babRaw : `${level} • ${babRaw}`;
       const kanji = document.getElementById('newKanjiText').value.trim();
       const reading = document.getElementById('newKanjiReading').value.trim();
       const meaning = document.getElementById('newKanjiMeaning').value.trim();
@@ -3954,6 +4474,7 @@
         level,
         bab,
         kanji,
+        rootKanji: kanji[0] || kanji,
         word: kanji,
         reading,
         meaning,
@@ -3992,14 +4513,17 @@
       renderBunpouSlide();
     }
 
-    // Mengubah format Kanji[furigana] dan [[sorotan]] menjadi HTML ruby + highlight yang aman
+    // Mengubah format Kanji[furigana] dan [[sorotan]] menjadi HTML ruby + highlight yang bersih (untuk Buku Bunpou)
     function formatFuriganaAndBunpou(rawText) {
       let html = escapeHtml(rawText || '');
-      // Sorotan bunpou [[...]]
       html = html.replace(/\[\[([^\]]+)\]\]/g, '<span class="bunpou-highlight">$1</span>');
-      // Furigana 漢字[ふりがな]
       html = html.replace(/([一-龯々ヶ]+)\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
       return html;
+    }
+
+    // Menghapus semua furigana [...] untuk Soal Latihan JLPT agar murni seperti ujian JLPT asli
+    function stripFurigana(rawText) {
+      return escapeHtml(String(rawText || '').replace(/\[([^\]]+)\]/g, ''));
     }
 
     function renderBunpouSlide() {
@@ -4011,7 +4535,7 @@
       const bp = list[state.bunpouIndex];
 
       document.getElementById('bunpouPageIndicator').textContent = `Halaman ${state.bunpouIndex + 1} / ${list.length}`;
-      document.getElementById('bpLevelBabBadge').textContent = `${bp.level} • ${bp.bab}`;
+      document.getElementById('bpLevelBabBadge').textContent = bp.bab;
       document.getElementById('bpTitle').textContent = bp.pattern;
       document.getElementById('bpSubtitle').textContent = bp.meaningShort;
       document.getElementById('bpFormula').textContent = bp.formula;
@@ -4081,7 +4605,7 @@
       speakJapanese(list[state.bunpouIndex].pattern);
     }
 
-    // --- SOAL LATIHAN JLPT ---
+    // --- SOAL LATIHAN JLPT (TANPA FURIGANA) ---
     function getFilteredSoal() {
       const sec = document.getElementById('soalSectionSelect')?.value || 'ALL';
       return defaultSoalData.filter((q) => {
@@ -4100,7 +4624,7 @@
       document.getElementById('soalCounterBadge').textContent = `Soal ${state.soalIndex + 1} / ${list.length}`;
       document.getElementById('soalScoreBadge').textContent = `Benar: ${state.soalCorrect} / ${state.soalAttempted}`;
       document.getElementById('soalTag').textContent = `${q.level} • ${q.section}`;
-      document.getElementById('soalPromptText').innerHTML = formatFuriganaAndBunpou(q.prompt);
+      document.getElementById('soalPromptText').innerHTML = stripFurigana(q.prompt);
 
       const expBox = document.getElementById('soalExplanationBox');
       const savedPick = state.soalAnswered[q.id];
@@ -4122,7 +4646,7 @@
         }
 
         btn.className = cls;
-        btn.innerHTML = `<span class="text-zinc-400 mr-2">${idx + 1}.</span>${formatFuriganaAndBunpou(opt)}`;
+        btn.innerHTML = `<span class="text-zinc-400 mr-2">${idx + 1}.</span>${stripFurigana(opt)}`;
         btn.onclick = () => {
           if (typeof state.soalAnswered[q.id] !== 'number') {
             state.soalAttempted++;
@@ -4137,9 +4661,10 @@
       if (typeof savedPick === 'number') {
         expBox.classList.remove('hidden');
         const isRight = savedPick === q.answer;
+        const cleanCorrectOpt = String(q.options[q.answer] || '').replace(/\[([^\]]+)\]/g, '');
         expBox.innerHTML = `
           <div class="font-bold ${isRight ? 'text-emerald-400' : 'text-rose-400'}">
-            ${isRight ? '✓ Jawaban Tepat!' : `✕ Kurang tepat — Jawaban benar: ${q.answer + 1}. ${q.options[q.answer]}`}
+            ${isRight ? '✓ Jawaban Tepat!' : `✕ Kurang tepat — Jawaban benar: ${q.answer + 1}. ${escapeHtml(cleanCorrectOpt)}`}
           </div>
           <div class="text-zinc-200">${escapeHtml(q.explanationId)}</div>
           <div class="text-zinc-400 text-xs">${escapeHtml(q.explanationEn)}</div>
@@ -4163,12 +4688,6 @@
       renderJlptQuestion();
     }
 
-    function speakCurrentJlptQuestion() {
-      const list = getFilteredSoal();
-      if (!list.length) return;
-      speakJapanese(list[state.soalIndex].prompt);
-    }
-
     function downloadOfflineHtml() {
       try {
         const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -4176,7 +4695,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'flashcard_bunpou_jlpt_n5_n3.html';
+        a.download = 'mudah_belajar_bahasa_jepang.html';
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -4216,5 +4735,5 @@
     document.getElementById('globalLevelSelect').value = state.level;
     switchView(state.view);
   </script>
-
-</body></html>
+</body>
+</html>
